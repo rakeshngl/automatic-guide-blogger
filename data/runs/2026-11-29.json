@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [
+    "gmail_digest"
+  ],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Voice‑Controlled Cursor Shortcut Tool with Python",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/LSZGQIHIANAIL3?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-11-29_voice-controlled-cursor-shortcut-tool.html",
+      "tagline": "Speak to your computer. It handles the rest",
+      "navbar_badge": "Python",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "speech",
+        "automation"
+      ]
+    },
+    {
+      "title": "Build a Skillland‑Style Open‑Source Skill Marketplace UI with React",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/CBEULBA4DV2IDS?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-11-29_skillland-style-open-source-skill-marketplace-ui-with-react.html",
+      "tagline": "Agent skills, scored before you install them",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "react",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "title": "Build an Earth‑Now Dynamic Wallpaper App with Node.js",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/V77CK26T7IW4PW?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-11-29_earth-now-dynamic-wallpaper-clone.html",
+      "tagline": "The real Earth, right now, as your desktop wallpaper",
+      "navbar_badge": "Node.js",
+      "est_minutes": 40,
+      "tags": [
+        "nodejs",
+        "api",
+        "desktop"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1576579621544271962",
+    "1576579626690420828",
+    "1576579633032335564"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
