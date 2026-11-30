@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Local Parquet‑Based Search Engine Clone</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Local Parquet‑Based Search Engine Clone</h1>
+        <p>A minimal Python‑only search demo inspired by Infino</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide. In the next 45 minutes you’ll spin up a tiny search engine that stores documents in a Parquet file and serves BM25‑style full‑text queries – a stripped‑down clone of Infino’s core idea.</p>
+        <p>We’ll use plain Python, the <code>pandas</code> and <code>pyarrow</code> libraries for Parquet handling, and <code>fastapi</code> for a tiny HTTP API. No cloud services, no paid embeddings – just local files and free‑tier packages.</p>
+
+        <div class="fix-box">
+            <h4>Before you start…</h4>
+            <ul>
+                <li>You need Python 3.10+ and <code>pip</code> installed; older versions may miss type hints used by <code>fastapi</code>.</li>
+                <li>The clone only implements BM25 full‑text search; vector and SQL features from the real Infino are omitted for simplicity.</li>
+                <li>Running on Windows may require the <code>pyarrow</code> binary wheels – install via <code>pip install pyarrow</code> before proceeding.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Component Overview</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">calls</text>
+<line x1="315" y1="194" x2="315" y2="170" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="176" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">reads/writes</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">FastAPI server</text>
+<text x="315.0" y="87" class="node-subtext">Python code</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">Parquet store</text>
+<text x="315.0" y="159" class="node-subtext">documents.parquet</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="215" class="node-text">BM25 engine</text>
+<text x="315.0" y="231" class="node-subtext">in‑memory index</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh folder for the clone, initialise a virtual environment, and install the tiny stack we need. This gives us an isolated space so the dependencies don’t clash with any other Python projects on your machine.</p>
+<div class="code-block"><pre><code>mkdir infino_clone &amp;&amp; cd infino_clone
+python3 -m venv .venv
+source .venv/bin/activate  # on Windows use `.venv\Scripts\activate`
+pip install --upgrade pip
+pip install fastapi uvicorn pandas pyarrow</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the document model and Parquet I/O</h2>
+                <p>We’ll store each document as a row with <code>id</code>, <code>title</code>, and <code>content</code>. A small helper will create a sample Parquet file if one isn’t present, so the rest of the app always has data to work with.</p>
+                <p><strong>model.py</strong></p>
+<div class="code-block"><pre><code>import os
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+PARQUET_PATH = "documents.parquet"
+
+<span class="code-comment"># Simple dataclass‑like container (no external deps needed)</span>
+class Document:
+    def __init__(self, doc_id: int, title: str, content: str):
+        self.id = doc_id
+        self.title = title
+        self.content = content
+
+    def to_dict(self):
+        return {"id": self.id, "title": self.title, "content": self.content}
+
+def load_documents() -&gt; pd.DataFrame:
+    """Read the parquet file into a DataFrame; create a demo file if missing."""
+    if not os.path.exists(PARQUET_PATH):
+        _create_sample_parquet()
+    return pd.read_parquet(PARQUET_PATH)
+
+def _create_sample_parquet():
+    """Write a few example documents so the engine has something to index."""
+    samples = [
+        Document(1, "Hello World", "This is a simple example document.").to_dict(),
+        Document(2, "FastAPI Guide", "FastAPI makes building APIs quick and easy.").to_dict(),
+        Document(3, "Parquet Intro", "Parquet is a columnar storage format ideal for analytics.").to_dict(),
+    ]
+    df = pd.DataFrame(samples)
+    table = pa.Table.from_pandas(df)
+    pq.write_table(table, PARQUET_PATH)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Build a tiny BM25 index</h2>
+                <p>In this step we create a very small, pure‑Python BM25 engine that lives entirely in memory. It loads the Parquet file we generated earlier, counts how often each term appears in each document, and pre‑computes the inverse‑document‑frequency (IDF) needed for ranking. The implementation is deliberately simple – just enough to demonstrate the core idea without external libraries.</p>
+                <p>When a query arrives we will split it into tokens, look up the term frequencies, apply the BM25 formula, and return the documents with the highest scores. This keeps the clone lightweight and easy to understand for beginners.</p>
+                <p><strong>search.py</strong></p>
+<div class="code-block"><pre><code>import pandas as pd
+import math
+from collections import Counter, defaultdict
+
+class BM25:
+    def __init__(self, parquet_path: str, k1: float = 1.5, b: float = 0.75):
+        self.k1 = k1
+        self.b = b
+        self.docs = []                     # list of raw text
+        self.doc_len = []                  # length of each doc (in tokens)
+        self.avg_len = 0.0
+        self.term_freqs = []               # list of Counter per doc
+        self.doc_freq = defaultdict(int)   # DF for each term
+        self.idf = {}                      # IDF per term
+        self._load(parquet_path)
+        self._calc_idf()
+
+    def _load(self, path: str):
+        df = pd.read_parquet(path)
+        <span class="code-comment"># Assume the parquet has a column named 'content'</span>
+        for text in df['content'].astype(str):
+            tokens = text.lower().split()
+            self.docs.append(text)
+            self.doc_len.append(len(tokens))
+            tf = Counter(tokens)
+            self.term_freqs.append(tf)
+            for term in tf:
+                self.doc_freq[term] += 1
+        self.avg_len = sum(self.doc_len) / len(self.doc_len) if self.doc_len else 0
+
+    def _calc_idf(self):
+        N = len(self.docs)
+        for term, df in self.doc_freq.items():
+            <span class="code-comment"># Add 0.5 to avoid division by zero (BM25 idf smoothing)</span>
+            self.idf[term] = math.log(1 + (N - df + 0.5) / (df + 0.5))
+
+    def _score(self, query: str):
+        scores = [0.0] * len(self.docs)
+        q_terms = query.lower().split()
+        for term in q_terms:
+            if term not in self.idf:
+                continue
+            idf = self.idf[term]
+            for i, tf in enumerate(self.term_freqs):
+                freq = tf.get(term, 0)
+                if freq == 0:
+                    continue
+                denom = freq + self.k1 * (1 - self.b + self.b * self.doc_len[i] / self.avg_len)
+                scores[i] += idf * (freq * (self.k1 + 1)) / denom
+        return scores
+
+    def search(self, query: str, top_n: int = 5):
+        scores = self._score(query)
+        ranked = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
+        results = []
+        for idx, score in ranked[:top_n]:
+            results.append({
+                "doc_id": idx,
+                "score": round(score, 4),
+                "content": self.docs[idx]
+            })
+        return results
+
+<span class="code-comment"># Simple test when run directly</span>
+if __name__ == "__main__":
+    bm25 = BM25("documents.parquet")
+    print(bm25.search("example query"))</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Expose a FastAPI endpoint</h2>
+                <p>Now we wrap the BM25 class in a tiny FastAPI service so you can query it over HTTP. The server loads the index once at startup, keeping the in‑memory data ready for every request – this mimics how a production search service would behave.</p>
+                <p>The <code>/search</code> endpoint accepts a <code>q</code> query‑string parameter, runs the BM25 search, and returns the top five documents as JSON. FastAPI also provides automatic OpenAPI docs, so you can explore the API in a browser at <code>/docs</code>.</p>
+                <p>Running the server is as simple as <code>uvicorn main:app --reload</code>; the reload flag helps during development by restarting on code changes.</p>
+                <p><strong>main.py</strong></p>
+<div class="code-block"><pre><code>from fastapi import FastAPI, HTTPException, Query
+from typing import List, Dict
+from search import BM25
+
+app = FastAPI(title="Local Parquet BM25 Search")
+
+<span class="code-comment"># Load the index once when the module is imported</span>
+try:
+    bm25 = BM25("documents.parquet")
+except Exception as e:
+    raise RuntimeError(f"Failed to load Parquet index: {e}")
+
+@app.get("/search", response_model=List[Dict])
+def search(q: str = Query(..., min_length=1, description="Search query")):
+    """Return top‑5 BM25 ranked documents for the given query string."""
+    results = bm25.search(q, top_n=5)
+    if not results:
+        raise HTTPException(status_code=404, detail="No matching documents found")
+    return results
+
+<span class="code-comment"># Health check endpoint</span>
+@app.get("/health")
+def health():
+    return {"status": "ok"}</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Run and verify locally</h2>
+                <p>Start the FastAPI server with Uvicorn and watch the console confirm it is listening on port 8000. Once the service is up, you can test it using a web browser, <code>curl</code>, or the interactive Swagger UI at <code>http://127.0.0.1:8000/docs</code>.</p>
+                <p>A successful request to <code>/search?q=your+terms</code> will return a JSON array of up to five documents, each containing its original content and a relevance score. If the same query yields consistent results after a server restart, you know the Parquet file is being read correctly each time.</p>
+                <p>Feel free to experiment by adding more rows to <code>documents.parquet</code> (e.g., with pandas) and observing how the rankings change.</p>
+<div class="code-block"><pre><code>uvicorn main:app --reload</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Server starts without import errors</td><td>uvicorn main:app --reload (should show 'Uvicorn running on http://127.0.0.1:8000')</td></tr>
+            <tr><td>GET /search?q=fastapi returns at least one hit</td><td>curl 'http://127.0.0.1:8000/search?q=fastapi' (JSON with a document containing the term)</td></tr>
+            <tr><td>Parquet file persists after restart</td><td>Stop server, delete __pycache__, run uvicorn again – same results indicate data was read from documents.parquet</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>That’s a working clone!</h4>
+            <p>You now have a local Parquet‑backed BM25 search service. Feel free to add more docs, experiment with the k1/b parameters, or plug in a simple vector store later. Happy hacking!</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

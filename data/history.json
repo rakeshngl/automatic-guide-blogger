@@ -1031,6 +1031,24 @@
       "title": "Build an Earth‑Now Dynamic Wallpaper App with Node.js",
       "source_url": "https://www.producthunt.com/r/V77CK26T7IW4PW?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
       "slug": "2026-11-29_earth-now-dynamic-wallpaper-clone.html"
+    },
+    {
+      "date": "2026-11-30T14:49:46+00:00",
+      "title": "Build a Simple Claude‑BugHunter CLI for Automated Bug Reporting",
+      "source_url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "slug": "2026-11-30_simple-claude-bughunter-cli-clone.html"
+    },
+    {
+      "date": "2026-11-30T14:52:57+00:00",
+      "title": "Build a Local Parquet‑Based Search Engine with Infino",
+      "source_url": "https://github.com/infino-ai/infino",
+      "slug": "2026-11-30_local-parquet-based-search-engine-clone.html"
+    },
+    {
+      "date": "2026-11-30T14:59:32+00:00",
+      "title": "Build a Minimal Notion‑Like Knowledge Base with AFFiNE",
+      "source_url": "https://github.com/toeverything/AFFiNE",
+      "slug": "2026-11-30_minimal-notion-like-knowledge-base-clone.html"
     }
   ]
 }
