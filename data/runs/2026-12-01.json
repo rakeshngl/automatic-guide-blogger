@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-01",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [
+    "gmail_digest"
+  ],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Open-Source Todo App Clone with React and SQLite",
+      "source": "hn_show",
+      "url": "https://open-todo.app/",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-01_simple-open-source-todo-app-clone-with-react-and-sqlite.html",
+      "tagline": "Build a minimal React + SQLite todo manager in 45 minutes",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 45,
+      "tags": [
+        "React",
+        "SQLite",
+        "Node.js"
+      ]
+    },
+    {
+      "title": "Build a Pixel‑Shop Mini‑Marketplace Inspired by Corner.Cool",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/5AAJFKUBAEUQAZ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-01_pixel-shop-mini-marketplace-clone.html",
+      "tagline": "Build a tiny pixel‑shop inspired by Corner.Cool",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ]
+    },
+    {
+      "title": "Build a Local SEO Crawler Mini‑App Like Spidey",
+      "source": "hn_show",
+      "url": "https://github.com/razaanstha/spidey",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-01_local-seo-crawler-mini-app.html",
+      "tagline": "A tiny Python‑SQLite crawler inspired by Spidey",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "Node.js",
+        "SQLite",
+        "Web Scraping"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1577304630671450145",
+    "1577304636707184712",
+    "1577304641157333073"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}

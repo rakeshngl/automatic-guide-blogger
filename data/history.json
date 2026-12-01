@@ -1049,6 +1049,24 @@
       "title": "Build a Minimal Notion‑Like Knowledge Base with AFFiNE",
       "source_url": "https://github.com/toeverything/AFFiNE",
       "slug": "2026-11-30_minimal-notion-like-knowledge-base-clone.html"
+    },
+    {
+      "date": "2026-12-01T12:35:46+00:00",
+      "title": "Build a Simple Open-Source Todo App Clone with React and SQLite",
+      "source_url": "https://open-todo.app/",
+      "slug": "2026-12-01_simple-open-source-todo-app-clone-with-react-and-sqlite.html"
+    },
+    {
+      "date": "2026-12-01T12:42:13+00:00",
+      "title": "Build a Pixel‑Shop Mini‑Marketplace Inspired by Corner.Cool",
+      "source_url": "https://www.producthunt.com/r/5AAJFKUBAEUQAZ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-01_pixel-shop-mini-marketplace-clone.html"
+    },
+    {
+      "date": "2026-12-01T12:45:28+00:00",
+      "title": "Build a Local SEO Crawler Mini‑App Like Spidey",
+      "source_url": "https://github.com/razaanstha/spidey",
+      "slug": "2026-12-01_local-seo-crawler-mini-app.html"
     }
   ]
 }
