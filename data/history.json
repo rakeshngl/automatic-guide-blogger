@@ -1067,6 +1067,24 @@
       "title": "Build a Local SEO Crawler Mini‑App Like Spidey",
       "source_url": "https://github.com/razaanstha/spidey",
       "slug": "2026-12-01_local-seo-crawler-mini-app.html"
+    },
+    {
+      "date": "2026-12-02T12:40:43+00:00",
+      "title": "Build a Tiny Local LLM Inference Server with minimind",
+      "source_url": "https://github.com/jingyaogong/minimind",
+      "slug": "2026-12-02_tiny-local-llm-inference-server-with-minimind.html"
+    },
+    {
+      "date": "2026-12-02T12:44:55+00:00",
+      "title": "Build a Local AI Video‑Clip Generator with Autoclip",
+      "source_url": "https://github.com/zhouxiaoka/autoclip",
+      "slug": "2026-12-02_local-ai-video-clip-generator-mini-autoclip.html"
+    },
+    {
+      "date": "2026-12-02T12:50:08+00:00",
+      "title": "Build a Simple Static File Server with NGINX",
+      "source_url": "https://github.com/nginx/nginx",
+      "slug": "2026-12-02_simple-static-file-server-with-nginx.html"
     }
   ]
 }

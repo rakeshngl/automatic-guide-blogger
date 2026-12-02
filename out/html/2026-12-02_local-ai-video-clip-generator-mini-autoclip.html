@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Local AI Video‑Clip Generator (Mini‑AutoClip)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">Beta</div>
+    </nav>
+
+    <header>
+        <h1>Local AI Video‑Clip Generator (Mini‑AutoClip)</h1>
+        <p>A beginner‑friendly clone of AutoClip using Python, Flask, and FFmpeg</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In this tutorial we’ll craft a tiny version of AutoClip – a local‑first AI video‑clip generator that extracts the first three seconds of any uploaded footage. No cloud services, no paid APIs – just Python, Flask, SQLite and FFmpeg on your machine.</p>
+        <p>We’ll walk through scaffolding a Flask project, defining a simple video model, wiring an upload‑and‑trim endpoint, running it locally, and verifying the output. All in about 45 minutes and under 25 lines of code per step.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.10+ and FFmpeg installed and reachable in your PATH.</li>
+                <li>The real AutoClip ships with sophisticated AI models; our clone only cuts the first 3 seconds – a placeholder for any future AI processing.</li>
+                <li>SQLite is used for metadata only; large video files stay on disk, so ensure you have enough free space.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Mini‑AutoClip Architecture</div>
+            <svg width="100%" height="334" viewBox="0 0 420 334" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="286" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">store metadata</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">read/write videos</text>
+<line x1="315" y1="98" x2="315" y2="266" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="176" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">trim clip</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">Flask Web Server</text>
+<text x="315.0" y="87" class="node-subtext">Python + SQLite</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite DB</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">File System (videos)</text>
+<rect x="230" y="266" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="295" class="node-text">FFmpeg CLI</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the Flask project</h2>
+                <p>Create a virtual environment, install Flask and SQLite driver, and lay out the folder structure.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Create project folder and enter it</span>
+mkdir mini_autoclip &amp;&amp; cd mini_autoclip
+
+<span class="code-comment"># Set up a Python virtual environment</span>
+python3 -m venv venv
+source venv/bin/activate
+
+<span class="code-comment"># Install Flask and SQLAlchemy (SQLite driver built‑in)</span>
+pip install Flask SQLAlchemy
+
+<span class="code-comment"># Basic folder layout</span>
+mkdir app static templates uploads
+
+touch app/__init__.py
+
+<span class="code-comment"># Initialise an empty SQLite DB file</span>
+sqlite3 app/database.db "VACUUM;"
+
+<span class="code-comment"># Optional: start a git repo</span>
+git init . &amp;&amp; git add . &amp;&amp; git commit -m "Initial scaffold"</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the video model (SQLite)</h2>
+                <p>A tiny SQLite table stores the original filename and path of each upload.</p>
+                <p><strong>app/models.py</strong></p>
+<div class="code-block"><pre><code>"""app/models.py
+Simple SQLite model for uploaded videos.
+We use SQLAlchemy's declarative base to keep the code short and portable.
+"""
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+class Video(db.Model):
+    __tablename__ = 'videos'
+    id = db.Column(db.Integer, primary_key=True)
+    filename = db.Column(db.String(255), nullable=False)
+    filepath = db.Column(db.String(1024), nullable=False)
+
+    def __repr__(self):
+        return f"&lt;Video {self.id} {self.filename}&gt;"
+
+def init_db(app):
+    """Initialize the database with the Flask app context."""
+    db.init_app(app)
+    with app.app_context():
+        db.create_all()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Build the upload &amp; trim API + simple UI</h2>
+                <p>In this step we expose two Flask routes: one that serves a tiny HTML page with a file‑input form, and another that receives the uploaded video, stores it on disk, and runs FFmpeg to cut the first three seconds. The trimmed clip is saved next to the original and then sent back to the browser as a downloadable file. Keeping everything in one file makes the prototype easy to run and understand, while still mimicking the core behaviour of AutoClip.</p>
+                <p>We also record a little bit of metadata (original name and timestamp) so you can later extend the app with a database or AI‑generated hooks. The FFmpeg command is deliberately simple – it just copies the first three seconds, which is fast and works on any video FFmpeg can decode.</p>
+                <p><strong>app/routes.py</strong></p>
+<div class="code-block"><pre><code>from flask import Flask, request, send_from_directory, render_template_string
+import os, subprocess, datetime
+
+app = Flask(__name__)
+UPLOAD_FOLDER = os.path.join('static','uploads')
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+HTML_FORM = '''
+&lt;!doctype html&gt;&lt;title&gt;Mini‑AutoClip&lt;/title&gt;
+&lt;h2&gt;Upload a video to get the first 3 seconds&lt;/h2&gt;
+&lt;form method=post enctype=multipart/form-data action="/trim"&gt;
+  &lt;input type=file name=video required&gt;
+  &lt;input type=submit value=Upload&gt;
+&lt;/form&gt;
+'''
+
+@app.route('/')
+def index():
+    return render_template_string(HTML_FORM)
+
+@app.route('/trim', methods=['POST'])
+def trim():
+    file = request.files['video']
+    timestamp = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
+    orig_path = os.path.join(UPLOAD_FOLDER, f"{timestamp}_{file.filename}")
+    file.save(orig_path)
+    clip_name = f"clip_{timestamp}_{file.filename}"
+    clip_path = os.path.join(UPLOAD_FOLDER, clip_name)
+    <span class="code-comment"># ffmpeg -y -i input -t 3 -c copy output</span>
+    subprocess.run(['ffmpeg','-y','-i',orig_path,'-t','3','-c','copy',clip_path],
+                   stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    return send_from_directory(UPLOAD_FOLDER, clip_name, as_attachment=True)
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now that the Flask app is ready, start it with the built‑in development server. The <code>debug=True</code> flag gives you live reloads and helpful error pages while you experiment. Once the server is up, open the provided URL in any modern browser to see the upload form we just coded.</p>
+                <p>If you prefer a different host or port, set the <code>FLASK_RUN_HOST</code> or <code>FLASK_RUN_PORT</code> environment variables before launching.</p>
+                <p></p>
+<div class="code-block"><pre><code>export FLASK_APP=app/routes.py
+export FLASK_ENV=development
+flask run</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>With the server running, navigate to http://127.0.0.1:5000/ and try uploading a short video file (MP4, MOV, etc.). After the upload finishes, the browser should automatically download a file named like <code>clip_20231130123045_myvideo.mp4</code>. This file contains only the first three seconds of the original clip.</p>
+                <p>From here you can experiment: replace the FFmpeg command with a call to an AI model that generates a hook, add a progress bar, or store the metadata in a SQLite database for later retrieval.</p>
+<div class="code-block"><pre><code>ls -lh static/uploads/clip_*</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Flask server starts without errors</td><td>flask run → should show *Running on http://127.0.0.1:5000/*</td></tr>
+            <tr><td>Upload page loads in browser</td><td>Open http://127.0.0.1:5000/ → see simple upload form</td></tr>
+            <tr><td>Clip file is created and is ~3 seconds long</td><td>After upload, <code>ls -lh static/uploads/clip_*</code> shows a new file; play it with any media player to confirm duration</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional local video‑clip generator. To approach the full AutoClip experience, integrate an LLM for hook generation, add a timeline UI with JavaScript, and support export to popular NLE formats. Happy hacking!</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

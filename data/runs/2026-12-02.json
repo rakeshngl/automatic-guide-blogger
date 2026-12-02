@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [
+    "devto",
+    "gmail_digest"
+  ],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Tiny Local LLM Inference Server with minimind",
+      "source": "github_trending",
+      "url": "https://github.com/jingyaogong/minimind",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-02_tiny-local-llm-inference-server-with-minimind.html",
+      "tagline": "Run a 64M MiniMind model on your laptop in under an hour",
+      "navbar_badge": "🛠️ Beginner Friendly",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "fastapi",
+        "llm"
+      ]
+    },
+    {
+      "title": "Build a Local AI Video‑Clip Generator with Autoclip",
+      "source": "github_trending",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-02_local-ai-video-clip-generator-mini-autoclip.html",
+      "tagline": "A beginner‑friendly clone of AutoClip using Python, Flask, and FFmpeg",
+      "navbar_badge": "Beta",
+      "est_minutes": 50,
+      "tags": [
+        "python",
+        "ffmpeg",
+        "gui"
+      ]
+    },
+    {
+      "title": "Build a Simple Static File Server with NGINX",
+      "source": "github_trending",
+      "url": "https://github.com/nginx/nginx",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-02_simple-static-file-server-with-nginx.html",
+      "tagline": "A 45‑minute beginner clone of a basic web server",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 30,
+      "tags": [
+        "nginx",
+        "web",
+        "devops"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1577668210134618243",
+    "1577668216002707537",
+    "1577668221488599242"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
