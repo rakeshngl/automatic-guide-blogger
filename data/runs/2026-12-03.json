@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-03",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [
+    "gmail_digest"
+  ],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Minimal Autonomous Agent Runner with Python",
+      "source": "hn_show",
+      "url": "https://github.com/maxkxd/extremely-autonomous-agents",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-03_minimal-autonomous-agent-runner-python.html",
+      "tagline": "A tiny clone of an AI agency that runs locally",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "ai",
+        "cli"
+      ]
+    },
+    {
+      "title": "Build a Tiny Rust‑Based WordPress Alternative",
+      "source": "hn_show",
+      "url": "https://github.com/hyscaler/HyScribe",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-03_tiny-rust-based-wordpress-alternative.html",
+      "tagline": "A minimal, 45‑minute clone of HyScribe using Rocket and SQLite",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "rust",
+        "web",
+        "markdown"
+      ]
+    },
+    {
+      "title": "Build a Claude Session Tracker UI with React",
+      "source": "hn_show",
+      "url": "https://github.com/kounetsuman/zashiki",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-03_claude-session-tracker-ui.html",
+      "tagline": "Show HN: Zashiki – See which of your Claude Code sessions is waiting on you",
+      "navbar_badge": "React",
+      "est_minutes": 40,
+      "tags": [
+        "react",
+        "javascript",
+        "ui"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1578028084349894787",
+    "1578028090741756064",
+    "1578028098085982219"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
