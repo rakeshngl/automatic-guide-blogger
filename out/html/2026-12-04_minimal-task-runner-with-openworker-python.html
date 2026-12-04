@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Minimal Task Runner with OpenWorker (Python)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">Beginner Friendly</div>
+    </nav>
+
+    <header>
+        <h1>Minimal Task Runner with OpenWorker (Python)</h1>
+        <p>Build a lightweight clone of OpenWorker’s task runner in 45 minutes</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide! In this quick build you’ll create a minimal task‑runner app inspired by OpenWorker, using only Python, FastAPI, and SQLite – all free and open‑source.</p>
+        <p>We’ll scaffold a tiny web service that accepts a task description, stores it, and returns a mock “completed” result, mimicking the core of OpenWorker’s agentic workflow.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.10+ and <code>git</code> installed; the guide uses only standard libraries plus FastAPI and a SQLite file.</li>
+                <li>This clone only stores tasks locally and returns a static success message – no real AI model integration.</li>
+                <li>Running on Windows may require <code>uvicorn</code> to be installed via <code>pip</code> with administrator rights.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Minimal OpenWorker Clone Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL STACK</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">HTTP API</text>
+<line x1="315" y1="170" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="176" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">SQL queries</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">Browser UI</text>
+<text x="315.0" y="87" class="node-subtext">HTML/JS fetch</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">FastAPI Service</text>
+<text x="315.0" y="159" class="node-subtext">Python + SQLite</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">SQLite DB</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh folder for the clone and spin up an isolated Python virtual environment. This keeps dependencies tidy and mirrors how professional projects start.</p>
+                <p>Install FastAPI and Uvicorn – the lightweight web framework and ASGI server that will expose our task‑runner API. All commands run inside the virtual environment.</p>
+<div class="code-block"><pre><code>mkdir openworker_clone &amp;&amp; cd openworker_clone
+python3 -m venv venv
+source venv/bin/activate  # on Windows use `venv\Scripts\activate`
+pip install --upgrade pip
+pip install fastapi uvicorn
+mkdir app</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model (SQLite)</h2>
+                <p>We need a persistent store for tasks, so we create a tiny SQLite database with a single <code>tasks</code> table. The table holds an auto‑incrementing id, a text description, and a status flag.</p>
+                <p>The following script creates (or recreates) the database file and ensures the schema is ready before the API starts handling requests. Run it once after scaffolding.</p>
+                <p><strong>init_db.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+import os
+
+DB_PATH = os.path.join(os.path.dirname(__file__), 'tasks.db')
+
+def init_db() -&gt; None:
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('''
+        CREATE TABLE IF NOT EXISTS tasks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            description TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending'
+        );
+    ''')
+    conn.commit()
+    conn.close()
+    print(f'Database initialized at {DB_PATH}')
+
+if __name__ == '__main__':
+    init_db()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Build the FastAPI endpoints</h2>
+                <p>We expose two HTTP routes so the UI can talk to our runner. The POST /tasks endpoint receives a JSON description, stores a new row in SQLite, and returns the generated numeric ID together with a "pending" status. A background thread watches the DB, pretends to do work by sleeping a couple of seconds, then marks the row as "completed" with a dummy result. The GET /tasks/{id} endpoint reads the row and returns its current status and result, allowing the UI to poll until the work finishes.</p>
+                <p><strong>main.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3, threading, time
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI()
+DB = 'tasks.db'
+
+<span class="code-comment"># ---------- DB helpers ----------</span>
+
+def init_db():
+    conn = sqlite3.connect(DB)
+    c = conn.cursor()
+    c.execute('''CREATE TABLE IF NOT EXISTS tasks (
+                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                 description TEXT,
+                 status TEXT,
+                 result TEXT)''')
+    conn.commit()
+    conn.close()
+
+init_db()
+
+def add_task(desc: str) -&gt; int:
+    conn = sqlite3.connect(DB)
+    c = conn.cursor()
+    c.execute('INSERT INTO tasks (description, status, result) VALUES (?,?,?)',
+              (desc, 'pending', None))
+    task_id = c.lastrowid
+    conn.commit()
+    conn.close()
+    return task_id
+
+def get_task(task_id: int):
+    conn = sqlite3.connect(DB)
+    c = conn.cursor()
+    c.execute('SELECT id, description, status, result FROM tasks WHERE id=?', (task_id,))
+    row = c.fetchone()
+    conn.close()
+    return row
+
+<span class="code-comment"># ---------- Background worker ----------</span>
+
+def worker():
+    while True:
+        conn = sqlite3.connect(DB)
+        c = conn.cursor()
+        c.execute('SELECT id FROM tasks WHERE status="pending" LIMIT 1')
+        row = c.fetchone()
+        if row:
+            task_id = row[0]
+            <span class="code-comment"># Simulate work</span>
+            time.sleep(2)
+            c.execute('UPDATE tasks SET status="completed", result="demo result" WHERE id=?', (task_id,))
+            conn.commit()
+        conn.close()
+        time.sleep(1)
+
+threading.Thread(target=worker, daemon=True).start()
+
+<span class="code-comment"># ---------- API models ----------</span>
+class TaskCreate(BaseModel):
+    desc: str
+
+<span class="code-comment"># ---------- Endpoints ----------</span>
+@app.post('/tasks')
+def create_task(task: TaskCreate):
+    task_id = add_task(task.desc)
+    return {'id': task_id, 'status': 'pending'}
+
+@app.get('/tasks/{task_id}')
+def read_task(task_id: int):
+    row = get_task(task_id)
+    if not row:
+        raise HTTPException(status_code=404, detail='Task not found')
+    _, description, status, result = row
+    return {'id': task_id, 'description': description, 'status': status, 'result': result}</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Simple UI to submit tasks</h2>
+                <p>A tiny HTML page gives us a text box and a button to fire a new task. When the user clicks Submit, JavaScript sends a POST request to /tasks, receives the new ID, and then starts polling GET /tasks/{id} every second until the status flips to "completed". The final result is displayed on the page, proving the whole round‑trip works without any extra frameworks.</p>
+                <p><strong>index.html</strong></p>
+<div class="code-block"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Minimal Task Runner&lt;/title&gt;
+  &lt;style&gt;body{font-family:sans-serif;margin:2rem;}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Submit a Task&lt;/h1&gt;
+  &lt;input id="desc" type="text" placeholder="Task description" size="40"/&gt;
+  &lt;button id="run"&gt;Run&lt;/button&gt;
+  &lt;pre id="output"&gt;&lt;/pre&gt;
+
+  &lt;script&gt;
+    const runBtn = document.getElementById('run');
+    const descInput = document.getElementById('desc');
+    const out = document.getElementById('output');
+
+    runBtn.onclick = async () =&gt; {
+      out.textContent = 'Creating task...';
+      const resp = await fetch('/tasks', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({desc: descInput.value})
+      });
+      const data = await resp.json();
+      const id = data.id;
+      out.textContent = `Task ${id} created, waiting...`;
+      const poll = setInterval(async () =&gt; {
+        const r = await fetch(`/tasks/${id}`);
+        const d = await r.json();
+        if (d.status === 'completed') {
+          clearInterval(poll);
+          out.textContent = `✅ Completed: ${d.result}`;
+        }
+      }, 1000);
+    };
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Run locally and verify</h2>
+                <p>Now we spin up the FastAPI server and serve the HTML page from the same host so CORS isn’t an issue. In one terminal we launch uvicorn pointing at our <code>main.py</code>. In another we use Python’s built‑in HTTP server to expose <code>index.html</code>. Opening the page in a browser, entering a description, and watching the result appear confirms the clone is functional.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Terminal 1: start the API</span>
+uvicorn main:app --reload &amp;
+<span class="code-comment"># Terminal 2: serve the UI (Python 3.x)</span>
+python -m http.server 8080 &amp;
+<span class="code-comment"># Open the UI in your default browser (adjust if needed)</span>
+python - &lt;&lt;'PY'
+import webbrowser, time
+time.sleep(1)  # give servers a moment to start
+webbrowser.open('http://localhost:8080/index.html')
+PY</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td><code>tasks.db</code> file created after init</td><td>ls -l tasks.db</td></tr>
+            <tr><td>POST /tasks returns an id and pending status</td><td>curl -X POST http://localhost:8000/tasks -H 'Content-Type: application/json' -d '{"desc":"test"}'</td></tr>
+            <tr><td>GET /tasks/&lt;id&gt; returns status completed</td><td>curl http://localhost:8000/tasks/1</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional minimal task runner. Extend it by adding real AI model calls, authentication, or a richer UI – the same patterns scale to the full OpenWorker platform.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

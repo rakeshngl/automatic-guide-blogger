@@ -1103,6 +1103,24 @@
       "title": "Build a Claude Session Tracker UI with React",
       "source_url": "https://github.com/kounetsuman/zashiki",
       "slug": "2026-12-03_claude-session-tracker-ui.html"
+    },
+    {
+      "date": "2026-12-04T12:33:38+00:00",
+      "title": "Build a Simple Expense‑Splitter Bot with finerd‑split and Python",
+      "source_url": "https://www.producthunt.com/r/DMAT7WFZN3SVSM?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-04_simple-expense-splitter-bot-with-finerd-split.html"
+    },
+    {
+      "date": "2026-12-04T12:38:25+00:00",
+      "title": "Build a Minimal Task Runner with OpenWorker (Python)",
+      "source_url": "https://github.com/andrewyng/openworker",
+      "slug": "2026-12-04_minimal-task-runner-with-openworker-python.html"
+    },
+    {
+      "date": "2026-12-04T12:46:03+00:00",
+      "title": "Build a Tiny Generative UI Component with OpenUI (TypeScript)",
+      "source_url": "https://github.com/thesysdev/openui",
+      "slug": "2026-12-04_tiny-generative-ui-component-with-openui-ts.html"
     }
   ]
 }

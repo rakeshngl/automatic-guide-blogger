@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Tiny Generative UI Component with OpenUI (TS)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">Beginner</div>
+    </nav>
+
+    <header>
+        <h1>Tiny Generative UI Component with OpenUI (TS)</h1>
+        <p>A 45‑minute clone using OpenUI’s streaming UI language</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In this tutorial we’ll craft a minimal yet functional generative UI component inspired by OpenUI, using only TypeScript, Node.js, and a local SQLite store. No paid APIs, just the open‑source stack you already have.</p>
+        <p>We’ll walk through scaffolding a tiny Express server, defining a simple OpenUI‑like language, exposing a streaming endpoint, and wiring a tiny React front‑end that renders the streamed UI in real time.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>Node ≥ 18 and npm are required – older versions lack native fetch and ES module support.</li>
+                <li>The real OpenUI runtime handles token‑level streaming and complex component resolution; our clone only streams plain JSON strings for demo purposes.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Clone Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL STACK</text>
+<line x1="315" y1="122" x2="315" y2="98" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">HTTP/WS</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">SQL</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">Node/Express Server</text>
+<text x="315.0" y="87" class="node-subtext">TS, SQLite</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">React Front‑end</text>
+<text x="315.0" y="159" class="node-subtext">Vite</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">SQLite DB</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>We start by creating a monorepo layout that separates backend logic from the React front‑end. This keeps the code tidy and mirrors how real‑world full‑stack apps are organized. All commands are run from the repository root.</p>
+                <p>Next we install the minimal dependencies: Vite + React for the UI, Express for the API, and better‑sqlite3 for a lightweight embedded database. The <code>-D</code> flag marks dev‑only tools, while runtime packages go in <code>dependencies</code>.</p>
+                <p>Finally we add a simple TypeScript config that works for both packages, allowing us to write modern ES modules without extra build steps.</p>
+<div class="code-block"><pre><code>mkdir -p openui-clone/backend/src openui-clone/frontend
+cd openui-clone
+npm init -y
+<span class="code-comment"># Backend deps</span>
+npm install express better-sqlite3
+npm install -D typescript @types/express @types/node ts-node
+<span class="code-comment"># Frontend deps (Vite + React)</span>
+cd frontend
+npm init vite@latest . -- --template react-ts
+npm install
+cd ..</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Tiny OpenUI‑like language &amp; generator</h2>
+                <p>The backend will serve a streaming endpoint that reads a component template from SQLite and pushes each line as a JSON chunk. This mimics OpenUI’s token‑level streaming but stays simple enough for a quick demo. We use Express’s <code>res.write</code> to flush data as it becomes available.</p>
+                <p>SQLite stores a single row with a <code>template</code> column containing a tiny OpenUI‑style description (here just a JSON string). On request we query that row, split the string by newline, and stream each piece with a short delay to simulate generation latency.</p>
+                <p><strong>backend/src/server.ts</strong></p>
+<div class="code-block"><pre><code>import express, { Request, Response } from 'express';
+import Database from 'better-sqlite3';
+import path from 'path';
+
+const app = express();
+const db = new Database(path.resolve(__dirname, '../../data/openui.db'));
+
+<span class="code-comment">// Ensure table &amp; sample template exist</span>
+db.exec(`CREATE TABLE IF NOT EXISTS templates (id INTEGER PRIMARY KEY, name TEXT UNIQUE, content TEXT);`);
+const exists = db.prepare('SELECT 1 FROM templates WHERE name = ?').get('demo');
+if (!exists) {
+  const sample = `[{"type":"div","props":{"children":"Hello"}}]\n[{"type":"div","props":{"children":"World"}}]`;
+  db.prepare('INSERT INTO templates (name, content) VALUES (?,?)').run('demo', sample);
+}
+
+app.get('/stream/:name', async (req: Request, res: Response) =&gt; {
+  const {name} = req.params;
+  const row = db.prepare('SELECT content FROM templates WHERE name = ?').get(name);
+  if (!row) return res.status(404).send('Template not found');
+
+  res.setHeader('Content-Type', 'application/json');
+  const lines = row.content.split('\n');
+  for (const line of lines) {
+    res.write(line + '\n'); // send each line as a JSON chunk
+    await new Promise(r =&gt; setTimeout(r, 300)); // simulate generation delay
+  }
+  res.end();
+});
+
+const PORT = 4000;
+app.listen(PORT, () =&gt; console.log(`🚀 Server listening on http://localhost:${PORT}`));</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: React consumer</h2>
+                <p>In this step we hook our React front‑end up to the server‑sent‑events (SSE) endpoint that streams UI fragments character by character. We use the browser's native <code>EventSource</code> API to listen for <code>message</code> events, accumulate the characters, and once we detect a complete JSON payload we parse it and render the component. This keeps the UI responsive while the backend streams, and it mirrors how OpenUI delivers its UI language in real time.</p>
+                <p><strong>frontend/src/App.tsx</strong></p>
+<div class="code-block"><pre><code>import { useEffect, useState } from 'react';
+
+interface CardProps {
+  title: string;
+  content: string;
+}
+
+function Card({ title, content }: CardProps) {
+  return (
+    &lt;div style={{ border: '1px solid #ccc', padding: '1rem', borderRadius: '8px' }}&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;p&gt;{content}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function App() {
+  const [stream, setStream] = useState('');
+  const [card, setCard] = useState&lt;CardProps | null&gt;(null);
+
+  useEffect(() =&gt; {
+    const source = new EventSource('http://localhost:3001/generate/Card');
+    source.onmessage = (e) =&gt; {
+      <span class="code-comment">// Append each character chunk to the buffer</span>
+      setStream((prev) =&gt; prev + e.data);
+      try {
+        <span class="code-comment">// Try parsing; if it fails we keep buffering</span>
+        const parsed = JSON.parse(stream + e.data) as CardProps;
+        setCard(parsed);
+        source.close(); // stop after full payload
+      } catch {}
+    };
+    source.onerror = () =&gt; source.close();
+    return () =&gt; source.close();
+  }, []);
+
+  return (
+    &lt;div style={{ margin: '2rem' }}&gt;
+      {card ? &lt;Card {...card} /&gt; : &lt;p&gt;Loading streaming UI…&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now we start both the backend TypeScript server and the Vite development server for the React front‑end. The backend runs with <code>ts-node</code> so we don't need a separate compile step, while Vite provides hot‑module reloading for rapid UI tweaks. Keep the two terminals open; the backend will listen on port 3001 and the front‑end will be served on port 5173.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Terminal 1: start the OpenUI backend (assumes you are in the project root)</span>
+npx ts-node src/server.ts &amp;
+<span class="code-comment"># Terminal 2: start the Vite dev server for the React app (inside the frontend folder)</span>
+cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>Open your browser to <code>http://localhost:5173</code>. You should see a placeholder "Loading streaming UI…" that quickly resolves into a nicely styled card with a title and content, proving the SSE pipeline works. If you want to experiment, add another UI template directly into the SQLite database; the backend will pick it up automatically on the next request.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Example: insert a new template called "Alert" into the SQLite DB (adjust path if needed)</span>
+sqlite3 data/templates.db "INSERT INTO templates (name, schema) VALUES ('Alert', '{\"type\":\"alert\",\"message\":\"Hello from OpenUI!\"}');"</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Backend is listening on port 3001</td><td>curl http://localhost:3001/generate/Card | head</td></tr>
+            <tr><td>Frontend page loads at http://localhost:5173 and shows streaming output</td><td>Open the URL in a browser; you should see the card title and content appear after a moment</td></tr>
+            <tr><td>No console errors in both terminals</td><td>Both <code>npx ts-node</code> and <code>npm run dev</code> should stay alive without crashes</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a working streaming UI prototype. Replace the placeholder generator with a real LLM call, expand the template library, or switch to WebSocket for richer interactivity.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

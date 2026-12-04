@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Simple Expense‑Splitter Bot with finerd‑split</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Simple Expense‑Splitter Bot with finerd‑split</h1>
+        <p>A minimal Python clone of the AI expense‑splitting agent</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide! In this tutorial we’ll build a tiny expense‑splitter bot inspired by finerd‑split, using only Python, FastAPI, and SQLite—everything runs locally on the free tier.</p>
+        <p>You’ll have a working REST endpoint that accepts a chat‑like message, parses simple expense commands, stores them, and returns a split summary – all in under 45 minutes.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.9+ and <code>pip</code>. The clone does <strong>not</strong> use any AI model – it only parses plain‑text commands like <code>split $30 dinner @alice @bob</code>.</li>
+                <li>SQLite is used for persistence; the real product stores data in the cloud and integrates with messaging platforms – those parts are omitted here.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Architecture Overview</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL STACK</text>
+<line x1="315" y1="194" x2="315" y2="98" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">POST /message</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">read/write</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">FastAPI Bot</text>
+<text x="315.0" y="87" class="node-subtext">Python code</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">SQLite DB</text>
+<text x="315.0" y="159" class="node-subtext">expenses.db</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="215" class="node-text">HTTP Client</text>
+<text x="315.0" y="231" class="node-subtext">curl/Postman</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>First we isolate our work in a virtual environment so dependencies don’t clash with other Python projects. Then we pull in FastAPI for the web layer, Uvicorn as the ASGI server, and SQLModel which gives us a tiny ORM on top of SQLite.</p>
+                <p>All of these packages are pure‑Python and install in seconds, keeping the clone lightweight and easy to run on any machine that has Python installed.</p>
+<div class="code-block"><pre><code>python3 -m venv .venv
+source .venv/bin/activate  # on Windows use .venv\Scripts\activate
+pip install --upgrade pip
+pip install fastapi uvicorn sqlmodel</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model</h2>
+                <p>We need a single table to capture each expense. The <code>Expense</code> model stores the monetary amount, a short description, and a JSON‑encoded list of participants (the people who share the cost). Using SQLModel lets us declare this table with standard Python type hints, and SQLModel will create the SQLite schema automatically.</p>
+                <p><strong>models.py</strong></p>
+<div class="code-block"><pre><code>from typing import List
+from sqlmodel import SQLModel, Field
+
+class Expense(SQLModel, table=True):
+    id: int = Field(default=None, primary_key=True)
+    amount: float
+    description: str = Field(max_length=200)
+    participants: List[str] = Field(sa_column_kwargs={"type_": "JSON"})
+
+<span class="code-comment"># Helper to create the DB if it doesn't exist</span>
+def init_db(engine):
+    SQLModel.metadata.create_all(engine)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Implement the API &amp; simple parser</h2>
+                <p>We add a tiny FastAPI service that listens on <code>/message</code>. It receives a plain‑text command like <code>split $30 dinner @alice @bob</code>, extracts the amount, description and the mentioned users, stores the record in a local SQLite DB, and returns each person’s share. The parser is deliberately simple – a regular expression does the job for this minimal clone, keeping the code easy to read for beginners.</p>
+                <p><strong>main.py</strong></p>
+<div class="code-block"><pre><code>import re, sqlite3
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel
+
+app = FastAPI()
+
+<span class="code-comment"># ----- SQLite helper -----</span>
+DB_PATH = "expenses.db"
+conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+conn.execute("""
+CREATE TABLE IF NOT EXISTS expense (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    amount REAL NOT NULL,
+    description TEXT NOT NULL,
+    participants TEXT NOT NULL
+);
+""")
+conn.commit()
+
+<span class="code-comment"># ----- Request model -----</span>
+class Message(BaseModel):
+    text: str
+
+<span class="code-comment"># ----- Simple parser -----</span>
+PATTERN = re.compile(r"split\s+\$(?P&lt;amt&gt;\d+(?:\.\d+)?)\s+(?P&lt;desc&gt;\w+)\s+(?P&lt;users&gt;(?:@\w+\s*)+)")
+
+def parse_message(txt: str):
+    m = PATTERN.search(txt)
+    if not m:
+        raise ValueError("Message format not recognized")
+    amount = float(m.group('amt'))
+    description = m.group('desc')
+    participants = [u.lstrip('@') for u in m.group('users').split()]
+    return amount, description, participants
+
+<span class="code-comment"># ----- API endpoint -----</span>
+@app.post("/message")
+async def handle_message(msg: Message):
+    try:
+        amount, description, participants = parse_message(msg.text)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    share = round(amount / len(participants), 2)
+    <span class="code-comment"># store in DB</span>
+    conn.execute(
+        "INSERT INTO expense (amount, description, participants) VALUES (?, ?, ?)",
+        (amount, description, ",".join(participants))
+    )
+    conn.commit()
+    return {"split": {p: share for p in participants}, "description": description}</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>With the code in place, start the service using Uvicorn. The <code>--reload</code> flag watches your files and restarts automatically, which is handy while you experiment. Once the server is up, the <code>/message</code> endpoint will be reachable at <code>http://127.0.0.1:8000/message</code> and ready to accept POST requests.</p>
+<div class="code-block"><pre><code>uvicorn main:app --reload</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>A quick <code>curl</code> call proves the API works – you should see each participant’s share and the original description echoed back. The expense is also persisted in <code>expenses.db</code>, so you can query it later or add more endpoints. As a next step, implement a <code>GET /expenses</code> route that reads all rows and returns them as JSON, giving you a simple history view.</p>
+<div class="code-block"><pre><code>curl -X POST http://127.0.0.1:8000/message -H "Content-Type: application/json" -d '{"text": "split $30 dinner @alice @bob"}'</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Server starts without errors</td><td>uvicorn main:app --reload shows <code>Uvicorn running on http://127.0.0.1:8000</code></td></tr>
+            <tr><td>POST request returns split amounts</td><td>curl -X POST http://127.0.0.1:8000/message -H "Content-Type: application/json" -d '{"text": "split $30 dinner @alice @bob"}' outputs JSON like <code>{\"split\":{\"alice\":15.0,\"bob\":15.0},\"description\":\"dinner\"}</code></td></tr>
+            <tr><td>SQLite file contains a row</td><td>sqlite3 expenses.db "SELECT COUNT(*) FROM expense;" returns <code>1</code></td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>Add authentication, integrate with a real chat platform (Telegram, Discord), or replace the simple regex parser with an LLM call when you’re ready to move beyond the minimal clone.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

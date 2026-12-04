@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-04",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [
+    "gmail_digest"
+  ],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Expense‑Splitter Bot with finerd‑split and Python",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/DMAT7WFZN3SVSM?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-04_simple-expense-splitter-bot-with-finerd-split.html",
+      "tagline": "A minimal Python clone of the AI expense‑splitting agent",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "api",
+        "productivity"
+      ]
+    },
+    {
+      "title": "Build a Minimal Task Runner with OpenWorker (Python)",
+      "source": "github_trending",
+      "url": "https://github.com/andrewyng/openworker",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-04_minimal-task-runner-with-openworker-python.html",
+      "tagline": "Build a lightweight clone of OpenWorker’s task runner in 45 minutes",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 40,
+      "tags": [
+        "python",
+        "agent",
+        "sqlite"
+      ]
+    },
+    {
+      "title": "Build a Tiny Generative UI Component with OpenUI (TypeScript)",
+      "source": "github_trending",
+      "url": "https://github.com/thesysdev/openui",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-04_tiny-generative-ui-component-with-openui-ts.html",
+      "tagline": "A 45‑minute clone using OpenUI’s streaming UI language",
+      "navbar_badge": "Beginner",
+      "est_minutes": 45,
+      "tags": [
+        "typescript",
+        "ui",
+        "web"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1578391932424425544",
+    "1578391941585047632",
+    "1578391947532439654"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
