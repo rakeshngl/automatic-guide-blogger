@@ -1121,6 +1121,24 @@
       "title": "Build a Tiny Generative UI Component with OpenUI (TypeScript)",
       "source_url": "https://github.com/thesysdev/openui",
       "slug": "2026-12-04_tiny-generative-ui-component-with-openui-ts.html"
+    },
+    {
+      "date": "2026-12-05T12:35:47+00:00",
+      "title": "Build a Claude Code CLI Mini‑App with Python",
+      "source_url": "https://github.com/Alishahryar1/free-claude-code",
+      "slug": "2026-12-05_claude-code-cli-mini-app-clone.html"
+    },
+    {
+      "date": "2026-12-05T12:38:18+00:00",
+      "title": "Build a Post‑Quantum TLS Checker CLI with arewepostquantum.com API",
+      "source_url": "https://www.producthunt.com/r/3YU7G3DUTT5FVB?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-05_post-quantum-tls-checker-cli.html"
+    },
+    {
+      "date": "2026-12-05T12:42:46+00:00",
+      "title": "Build a Self‑Hosted WhatsApp‑Style CRM Dashboard with wacrm",
+      "source_url": "https://github.com/ArnasDon/wacrm",
+      "slug": "2026-12-05_self-hosted-whatsapp-style-crm-mini-clone.html"
     }
   ]
 }

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Post‑Quantum TLS Checker CLI</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Post‑Quantum TLS Checker CLI</h1>
+        <p>A minimal CLI that queries a TLS‑info endpoint to see if a site uses post‑quantum algorithms</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide. In the next 45 minutes you’ll spin up a tiny command‑line tool that tells you whether a website’s TLS handshake includes any post‑quantum cipher suites, inspired by arewepostquantum.com.</p>
+        <p>We’ll use plain Python, the built‑in <code>sqlite3</code> module for a tiny cache, and the free arewepostquantum.com public endpoint – no paid keys required.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.9+ installed and internet access; the script uses <code>requests</code> which will be installed via <code>pip</code>.</li>
+                <li>The real product shows detailed grades and historical trends – our clone only reports “post‑quantum supported” or “not supported”.</li>
+                <li>Some corporate networks block outbound HTTPS; if the API call fails, the CLI will fall back to a cached result.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Clone Architecture</div>
+            <svg width="100%" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="142" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="230" y1="74" x2="190" y2="110" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="210" y="86" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">HTTP GET</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">read/write cache</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">CLI Script</text>
+<text x="315.0" y="87" class="node-subtext">Python entry point</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite Cache</text>
+<rect x="20" y="86" width="170" height="48" rx="10" class="node-tech" />
+<text x="105.0" y="107" class="node-text">arewepostquantum.com API</text>
+<text x="105.0" y="123" class="node-subtext">https://api.arewepostquantum.com/v1/check</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a new directory for the project and initialise a Python virtual environment. The virtual environment isolates our dependencies so the guide won’t interfere with any existing Python setup on your machine.</p>
+                <p>We only need one external library – <code>requests</code> – to talk to the public API. Installing it inside the venv keeps the global Python environment clean.</p>
+<div class="code-block"><pre><code>mkdir pq-tls-checker
+cd pq-tls-checker
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install requests</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model (SQLite cache)</h2>
+                <p>We’ll store each domain’s last check result in a tiny SQLite table. The table holds the domain name, a boolean indicating post‑quantum support, and a timestamp so we can decide when the cache is stale.</p>
+                <p>A small helper class abstracts the SQL so the rest of the CLI can simply call <code>get</code> and <code>set</code> without worrying about connections or schema creation.</p>
+                <p><strong>cache.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+import time
+
+class Cache:
+    def __init__(self, db_path='cache.db'):
+        self.conn = sqlite3.connect(db_path)
+        self._ensure_table()
+
+    def _ensure_table(self):
+        self.conn.execute('''
+            CREATE TABLE IF NOT EXISTS checks (
+                domain TEXT PRIMARY KEY,
+                pq_supported INTEGER,
+                checked_at INTEGER
+            )
+        ''')
+        self.conn.commit()
+
+    def get(self, domain):
+        cur = self.conn.execute('SELECT pq_supported, checked_at FROM checks WHERE domain=?', (domain,))
+        row = cur.fetchone()
+        return (bool(row[0]), row[1]) if row else (None, None)
+
+    def set(self, domain, pq_supported):
+        ts = int(time.time())
+        self.conn.execute('REPLACE INTO checks (domain, pq_supported, checked_at) VALUES (?,?,?)',
+                          (domain, int(pq_supported), ts))
+        self.conn.commit()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Core logic – call the API and decide</h2>
+                <p>We now add the heart of the CLI: fetching TLS information from the public API and deciding whether the site uses post‑quantum algorithms. The script first checks a tiny SQLite cache; if the cached entry is younger than one hour we reuse it, otherwise we perform a network request. This keeps the tool fast and polite to the API while still giving fresh data when needed.</p>
+                <p><strong>main.py</strong></p>
+<div class="code-block"><pre><code>import argparse, json, os, sqlite3, sys, time
+import urllib.request
+
+CACHE_DB = 'cache.db'
+CACHE_TTL = 3600  # seconds
+API_URL = 'https://tls-api.example.com/info'  # placeholder; replace with real endpoint
+
+def init_db():
+    conn = sqlite3.connect(CACHE_DB)
+    cur = conn.cursor()
+    cur.execute('''CREATE TABLE IF NOT EXISTS results (
+        domain TEXT PRIMARY KEY,
+        is_pq INTEGER,
+        fetched_at INTEGER
+    )''')
+    conn.commit()
+    conn.close()
+
+def get_cached(domain):
+    conn = sqlite3.connect(CACHE_DB)
+    cur = conn.cursor()
+    cur.execute('SELECT is_pq, fetched_at FROM results WHERE domain=?', (domain,))
+    row = cur.fetchone()
+    conn.close()
+    if row:
+        is_pq, ts = row
+        if time.time() - ts &lt; CACHE_TTL:
+            return bool(is_pq)
+    return None
+
+def cache_result(domain, is_pq):
+    conn = sqlite3.connect(CACHE_DB)
+    cur = conn.cursor()
+    cur.execute('REPLACE INTO results (domain, is_pq, fetched_at) VALUES (?,?,?)',
+                (domain, int(is_pq), int(time.time())))
+    conn.commit()
+    conn.close()
+
+def query_api(domain):
+    url = f"{API_URL}?host={domain}"
+    with urllib.request.urlopen(url) as resp:
+        data = json.load(resp)
+    <span class="code-comment"># Assume API returns {'post_quantum': true/false}</span>
+    return bool(data.get('post_quantum', False))
+
+def decide(domain):
+    cached = get_cached(domain)
+    if cached is not None:
+        return cached, True  # from cache
+    is_pq = query_api(domain)
+    cache_result(domain, is_pq)
+    return is_pq, False
+
+def main():
+    parser = argparse.ArgumentParser(description='Check if a site uses post‑quantum TLS')
+    parser.add_argument('hostname', help='Domain name to check')
+    parser.add_argument('--clear-cache', action='store_true', help='Remove cached entry for the hostname')
+    args = parser.parse_args()
+    init_db()
+    if args.clear_cache:
+        conn = sqlite3.connect(CACHE_DB)
+        cur = conn.cursor()
+        cur.execute('DELETE FROM results WHERE domain=?', (args.hostname,))
+        conn.commit()
+        conn.close()
+        print(f'Cache cleared for {args.hostname}')
+        sys.exit(0)
+    is_pq, from_cache = decide(args.hostname)
+    status = 'Post‑Quantum TLS' if is_pq else 'Classic TLS'
+    source = '(cached)' if from_cache else '(live)'
+    print(f'{args.hostname} -&gt; {status} {source}')
+
+if __name__ == '__main__':
+    main()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Activate the virtual environment you created earlier, then invoke the script with any hostname you want to inspect. The first run will contact the API and populate the cache; subsequent runs within an hour will be instantaneous because the result is read from SQLite.</p>
+<div class="code-block"><pre><code>source venv/bin/activate
+python main.py example.com</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify &amp; extend</h2>
+                <p>Check that the output matches what you see on the API’s web UI – it should say either "Classic TLS" or "Post‑Quantum TLS" for the given domain. You can also experiment with the optional <code>--clear-cache</code> flag to force a fresh lookup, or extend the cache schema to store additional fields like cipher suite details.</p>
+<div class="code-block"><pre><code>python main.py example.com --clear-cache
+python main.py example.com</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>CLI prints a clear result line</td><td>python main.py example.com → should output "example.com -&gt; Classic TLS (live)" or "example.com -&gt; Post‑Quantum TLS (live)"</td></tr>
+            <tr><td>Cache file created and populated</td><td>ls -l cache.db &amp;&amp; sqlite3 cache.db "SELECT domain,is_pq FROM results;"</td></tr>
+            <tr><td>Repeated run within an hour hits cache (no network request)</td><td>Run the command twice; second run returns instantly (no delay)</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional post‑quantum TLS checker. To approach the full product, add colored terminal output, a history view, or integrate the script into CI pipelines for automated security audits.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

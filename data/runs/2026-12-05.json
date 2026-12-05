@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-05",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [
+    "gmail_digest"
+  ],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Claude Code CLI Mini‑App with Python",
+      "source": "github_trending",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-05_claude-code-cli-mini-app-clone.html",
+      "tagline": "A tiny Python CLI that talks to a free local model",
+      "navbar_badge": "Python 3.12+ • Free",
+      "est_minutes": 40,
+      "tags": [
+        "python",
+        "cli",
+        "ai"
+      ]
+    },
+    {
+      "title": "Build a Post‑Quantum TLS Checker CLI with arewepostquantum.com API",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/3YU7G3DUTT5FVB?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-05_post-quantum-tls-checker-cli.html",
+      "tagline": "A minimal CLI that queries a TLS‑info endpoint to see if a site uses post‑quantum algorithms",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 35,
+      "tags": [
+        "nodejs",
+        "cli",
+        "security"
+      ]
+    },
+    {
+      "title": "Build a Self‑Hosted WhatsApp‑Style CRM Dashboard with wacrm",
+      "source": "github_trending",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-05_self-hosted-whatsapp-style-crm-mini-clone.html",
+      "tagline": "A 45‑minute beginner guide to a tiny WhatsApp‑inspired dashboard using Node.js & SQLite",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "react",
+        "sqlite",
+        "crm"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1578753500454850694",
+    "1578753505554989147",
+    "1578753509699092624"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}

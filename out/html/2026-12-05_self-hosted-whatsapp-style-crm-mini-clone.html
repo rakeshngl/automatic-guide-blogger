@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Self‑Hosted WhatsApp‑Style CRM Mini‑Clone</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Self‑Hosted WhatsApp‑Style CRM Mini‑Clone</h1>
+        <p>A 45‑minute beginner guide to a tiny WhatsApp‑inspired dashboard using Node.js &amp; SQLite</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In this tutorial we’ll spin up a minimal CRM dashboard that mimics the look‑and‑feel of wacrm – a shared inbox, contacts list, and simple message view – using only free, open‑source tools.</p>
+        <p>You’ll finish with a local web app you can run in a browser, edit, and extend without any paid APIs or cloud services.</p>
+
+        <div class="fix-box">
+            <h4>Before you start…</h4>
+            <ul>
+                <li>Node.js ≥ 18 and npm must be installed locally; older versions may miss native ES‑modules support.</li>
+                <li>We replace the real WhatsApp Business API with a dummy “send” endpoint – the clone only stores messages locally, no external network calls.</li>
+                <li>The UI is stripped down to a single page; features like pipelines, broadcasts, and auth are omitted for brevity.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Minimal CRM Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL STACK</text>
+<line x1="315" y1="194" x2="315" y2="98" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">HTTP API</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">SQL queries</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">Node.js Express Server</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite DB (file)</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">Static HTML/JS UI</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>We start by creating a clean directory for our clone and turning it into a Node.js project. Initialising npm gives us a package.json to track dependencies, and we install Express for the web server and better‑sqlite3 for a fast, synchronous SQLite wrapper.</p>
+                <p>All files will live locally, so no extra configuration is needed. After this step you’ll have a ready‑to‑run skeleton that we’ll flesh out in later phases.</p>
+<div class="code-block"><pre><code>mkdir wacrm-mini &amp;&amp; cd wacrm-mini
+npm init -y
+npm install express better-sqlite3
+mkdir public &amp;&amp; touch public/index.html</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model</h2>
+                <p>Now we create a tiny SQLite database that will store contacts and messages. The script runs on the first server start: if the database file is missing it creates the tables, otherwise it simply opens the existing file. This keeps the setup idempotent and easy to reset by deleting the file.</p>
+                <p>We expose the database via a small module (db.js) so other parts of the app can import and query it without worrying about connection details.</p>
+                <p><strong>db.js</strong></p>
+<div class="code-block"><pre><code>import Database from 'better-sqlite3';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+<span class="code-comment">// Resolve path relative to this file</span>
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const dbPath = join(__dirname, 'data.sqlite');
+
+<span class="code-comment">// Open (or create) the SQLite file</span>
+const db = new Database(dbPath);
+
+<span class="code-comment">// Initialise schema if tables are missing</span>
+const init = db.prepare(`
+  CREATE TABLE IF NOT EXISTS contacts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    phone TEXT UNIQUE NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    contact_id INTEGER NOT NULL,
+    direction TEXT CHECK(direction IN ('in','out')) NOT NULL,
+    body TEXT NOT NULL,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(contact_id) REFERENCES contacts(id)
+  );
+`).run();
+
+export default db;</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Build a tiny API &amp; UI</h2>
+                <p>In this step we wire up a very small Express server that talks to the SQLite database you created earlier. It will expose four REST endpoints: one to list all contacts, one to add a new contact, one to fetch messages for a given contact, and one to post a new message. The server also serves a static HTML file so the browser can load the UI without any extra web server configuration.</p>
+                <p>We keep everything in a single file to stay beginner‑friendly. Each route performs the minimal SQL needed and returns JSON, which the front‑end will consume with the Fetch API.</p>
+                <p><strong>server.js</strong></p>
+<div class="code-block"><pre><code>const express = require('express');
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+const app = express();
+const db = new sqlite3.Database('./data.db');
+app.use(express.json());
+app.use(express.static(path.join(__dirname,'public')));
+<span class="code-comment">// List contacts</span>
+app.get('/api/contacts', (req, res) =&gt; {
+  db.all('SELECT * FROM contacts', [], (err, rows) =&gt; {
+    if (err) return res.status(500).json({error: err.message});
+    res.json(rows);
+  });
+});
+<span class="code-comment">// Add contact</span>
+app.post('/api/contacts', (req, res) =&gt; {
+  const {name, phone} = req.body;
+  db.run('INSERT INTO contacts (name, phone) VALUES (?,?)', [name, phone], function(err) {
+    if (err) return res.status(500).json({error: err.message});
+    res.json({id: this.lastID, name, phone});
+  });
+});
+<span class="code-comment">// Get messages for a contact</span>
+app.get('/api/messages/:contactId', (req, res) =&gt; {
+  db.all('SELECT * FROM messages WHERE contact_id = ?', [req.params.contactId], (err, rows) =&gt; {
+    if (err) return res.status(500).json({error: err.message});
+    res.json(rows);
+  });
+});
+<span class="code-comment">// Post a new message</span>
+app.post('/api/messages', (req, res) =&gt; {
+  const {contact_id, content} = req.body;
+  db.run('INSERT INTO messages (contact_id, content) VALUES (?,?)', [contact_id, content], function(err) {
+    if (err) return res.status(500).json({error: err.message});
+    res.json({id: this.lastID, contact_id, content, timestamp: Date.now()});
+  });
+});
+app.listen(3000, () =&gt; console.log('Server running at http://localhost:3000'));</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Add a minimal UI</h2>
+                <p>Now we create a single HTML page that talks to the API we just built. The page shows a list of contacts, a form to add a new contact, a message view area, and a small form to send a message. All interactions use the native Fetch API, keeping the code lightweight and easy to follow for beginners.</p>
+                <p>The UI is deliberately simple: a left pane for contacts, a right pane for the conversation, and minimal styling so you can focus on the JavaScript logic rather than CSS tricks.</p>
+                <p><strong>public/index.html</strong></p>
+<div class="code-block"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Mini WhatsApp‑Style CRM&lt;/title&gt;
+  &lt;style&gt;
+    body{font-family:sans-serif;display:flex;height:100vh;margin:0;}
+    #contacts{width:30%;border-right:1px solid #ccc;padding:10px;overflow:auto;}
+    #chat{flex:1;padding:10px;display:flex;flex-direction:column;}
+    #messages{flex:1;overflow:auto;margin-bottom:10px;}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="contacts"&gt;
+    &lt;h3&gt;Contacts&lt;/h3&gt;
+    &lt;ul id="contactList"&gt;&lt;/ul&gt;
+    &lt;input id="name" placeholder="Name" /&gt;
+    &lt;input id="phone" placeholder="Phone" /&gt;
+    &lt;button id="addContact"&gt;Add&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="chat"&gt;
+    &lt;h3 id="chatHeader"&gt;Select a contact&lt;/h3&gt;
+    &lt;div id="messages"&gt;&lt;/div&gt;
+    &lt;input id="msgInput" placeholder="Type a message" /&gt;
+    &lt;button id="sendMsg"&gt;Send&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    let currentContact = null;
+    const loadContacts = async () =&gt; {
+      const res = await fetch('/api/contacts');
+      const contacts = await res.json();
+      const list = document.getElementById('contactList');
+      list.innerHTML = '';
+      contacts.forEach(c =&gt; {
+        const li = document.createElement('li');
+        li.textContent = c.name;
+        li.style.cursor='pointer';
+        li.onclick = () =&gt; selectContact(c);
+        list.appendChild(li);
+      });
+    };
+    const selectContact = async (c) =&gt; {
+      currentContact = c; document.getElementById('chatHeader').textContent = c.name;
+      const res = await fetch(`/api/messages/${c.id}`);
+      const msgs = await res.json();
+      const box = document.getElementById('messages');
+      box.innerHTML = msgs.map(m=&gt;`&lt;div&gt;${m.content}&lt;/div&gt;`).join('');
+    };
+    document.getElementById('addContact').onclick = async () =&gt; {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      await fetch('/api/contacts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone})});
+      loadContacts();
+    };
+    document.getElementById('sendMsg').onclick = async () =&gt; {
+      if (!currentContact) return alert('Select a contact first');
+      const content = document.getElementById('msgInput').value;
+      await fetch('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contact_id:currentContact.id,content})});
+      selectContact(currentContact);
+    };
+    loadContacts();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Run &amp; verify</h2>
+                <p>With the server and UI in place, you can now launch the application. The command below installs any missing dependencies, starts the Express server, and opens your default browser to the dashboard.</p>
+                <p>If everything is wired correctly you will see an empty contacts list, be able to add a contact, open a chat, and send a message that instantly appears in the conversation view.</p>
+<div class="code-block"><pre><code>npm install express sqlite3
+node server.js &amp;
+sleep 2 &amp;&amp; xdg-open http://localhost:3000 || open http://localhost:3000</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Server starts without errors</td><td>node server.js → should log ‘Server running at http://localhost:3000’"</td></tr>
+            <tr><td>Browser shows contacts list</td><td>Open http://localhost:3000 and see an empty list under ‘Contacts’"</td></tr>
+            <tr><td>Can add a contact and see it appear</td><td>Enter a name and phone, click Add, list updates with the new contact"</td></tr>
+            <tr><td>Can send and view a message</td><td>Select the new contact, type a message, click Send, message appears in the chat area"</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have the core of a WhatsApp‑style CRM. Try adding authentication, richer message types, or swap SQLite for Supabase/Postgres to approach the full wacrm feature set.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>
