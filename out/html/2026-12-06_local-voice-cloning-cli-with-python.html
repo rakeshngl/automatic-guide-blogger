@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Local Voice Cloning CLI with Python</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">Beginner</div>
+    </nav>
+
+    <header>
+        <h1>Local Voice Cloning CLI with Python</h1>
+        <p>A minimal clone of VoiceStudio for offline TTS</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide! In this quick‑fire tutorial we’ll build a tiny command‑line voice‑cloner inspired by VoiceStudio, using only free Python packages and a local SQLite store.</p>
+        <p>You’ll have a working CLI that can ingest a short audio sample, train a tiny model with Coqui‑TTS, and synthesize speech – all in about 45 minutes.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>Python 3.9‑3.11 required; older versions may break the TTS wheel.</li>
+                <li>We use a very small pre‑trained model; quality is far lower than the full VoiceStudio product.</li>
+                <li>Training on a CPU is slow – keep samples under 10 seconds and limit epochs to 1‑2.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Clone Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">invoke</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">store/read</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">CLI Wrapper</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">Coqui TTS Engine</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">SQLite DB (samples)</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh folder and a virtual environment. This gives us an isolated space so our dependencies won’t clash with any other Python projects on your machine.</p>
+                <p>We’ll also install the minimal packages needed for the CLI and the TTS engine, keeping the clone lightweight and easy to run on a typical laptop.</p>
+<div class="code-block"><pre><code>mkdir voice_clone &amp;&amp; cd voice_clone
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install coqui-tts==0.6.0 sqlite3</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the SQLite model</h2>
+                <p>A single table holds sample paths and speaker IDs. Storing this metadata locally lets the CLI quickly locate training data without a full‑blown server.</p>
+                <p>We’ll create a tiny script that initializes the database if it doesn’t exist, making the first run idempotent.</p>
+                <p><strong>init_db.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+import os
+
+def init_db(db_path='samples.db'):
+    <span class="code-comment"># Ensure the directory exists</span>
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+    <span class="code-comment"># Create a table for audio samples</span>
+    cur.execute('''
+        CREATE TABLE IF NOT EXISTS samples (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            speaker_id TEXT NOT NULL,
+            file_path TEXT NOT NULL UNIQUE,
+            added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+if __name__ == '__main__':
+    init_db()
+    print('Database initialized at samples.db')</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: CLI for enrollment &amp; synthesis</h2>
+                <p>We add a tiny command‑line interface that lets you register a new speaker and then ask the model to speak for that speaker. The <code>enroll</code> sub‑command copies a WAV file into the data folder and records the speaker tag in a tiny SQLite DB, while <code>speak</code> loads the model, fetches the speaker embedding, and writes the synthesized audio to a file. This keeps everything self‑contained and easy to run from a terminal.</p>
+                <p><strong>voice_cli.py</strong></p>
+<div class="code-block"><pre><code>import argparse
+import os
+import sqlite3
+from pathlib import Path
+
+<span class="code-comment"># Simple DB helpers</span>
+DB_PATH = Path('speakers.db')
+DATA_DIR = Path('data')
+DATA_DIR.mkdir(exist_ok=True)
+
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('CREATE TABLE IF NOT EXISTS speakers(id INTEGER PRIMARY KEY, name TEXT UNIQUE, wav_path TEXT)')
+    conn.commit()
+    conn.close()
+
+def enroll_speaker(name, wav_path):
+    wav_path = Path(wav_path)
+    if not wav_path.is_file():
+        raise FileNotFoundError(f"WAV file not found: {wav_path}")
+    dest = DATA_DIR / f"{name}.wav"
+    dest.write_bytes(wav_path.read_bytes())
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('INSERT OR REPLACE INTO speakers(name, wav_path) VALUES(?,?)', (name, str(dest)))
+    conn.commit()
+    conn.close()
+    print(f"Enrolled speaker '{name}' with audio {dest}")
+
+def synthesize(name, text, out_path):
+    <span class="code-comment"># Import the TTS model lazily so the CLI starts fast</span>
+    from TTS.api import TTS
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('SELECT wav_path FROM speakers WHERE name=?', (name,))
+    row = cur.fetchone()
+    conn.close()
+    if not row:
+        raise ValueError(f"Speaker '{name}' not found. Enroll first.")
+    <span class="code-comment"># Load a pre‑trained multi‑speaker model (e.g., coqui‑tts/vits)</span>
+    tts = TTS(model_name="tts_models/multilingual/multi-dataset/your_tts", gpu=False)
+    <span class="code-comment"># The model can use the reference wav to condition on speaker identity</span>
+    speaker_wav = row[0]
+    tts.tts_to_file(text=text, speaker_wav=speaker_wav, file_path=out_path)
+    print(f"Synthesized '{text}' for speaker '{name}' → {out_path}")
+
+def main():
+    init_db()
+    parser = argparse.ArgumentParser(description="Minimal VoiceStudio clone CLI")
+    subparsers = parser.add_subparsers(dest='command')
+
+    enroll_parser = subparsers.add_parser('enroll', help='Enroll a new speaker')
+    enroll_parser.add_argument('wav', help='Path to a sample wav file')
+    enroll_parser.add_argument('name', help='Speaker tag')
+
+    speak_parser = subparsers.add_parser('speak', help='Synthesize speech')
+    speak_parser.add_argument('name', help='Speaker tag to use')
+    speak_parser.add_argument('text', help='Text to synthesize')
+    speak_parser.add_argument('out', help='Output wav file')
+
+    args = parser.parse_args()
+    if args.command == 'enroll':
+        enroll_speaker(args.name, args.wav)
+    elif args.command == 'speak':
+        synthesize(args.name, args.text, args.out)
+    else:
+        parser.print_help()
+
+if __name__ == '__main__':
+    main()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now that the CLI is ready, activate the virtual environment, verify the <code>tts</code> command from the Coqui library works, and then try a quick end‑to‑end demo. The demo enrolls a sample speaker and immediately asks the model to speak a short phrase, writing the result to <code>out_&lt;speaker&gt;.wav</code>. All steps are performed from the terminal so you can see any errors right away.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Activate the virtual environment (if not already active)</span>
+source venv/bin/activate
+
+<span class="code-comment"># Ensure the TTS package can run a simple command</span>
+tts --list_models | head -n 5
+
+<span class="code-comment"># Enroll a sample speaker (replace sample.wav with your own short recording)</span>
+python voice_cli.py enroll sample.wav alice
+
+<span class="code-comment"># Synthesize a phrase for the newly enrolled speaker</span>
+python voice_cli.py speak alice "Hello, this is a test" out_alice.wav</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify &amp; extend</h2>
+                <p>After the synthesis finishes, play the generated file to confirm the clone works. If the audio sounds off, you can experiment by adding more enrollment recordings or increasing training epochs (the underlying model supports fine‑tuning). The CLI is already set up to handle multiple speakers, so simply repeat the <code>enroll</code> step with new names and you’ll have a multi‑speaker system ready for further experiments.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Play the output to verify it sounds correct (ffplay is part of ffmpeg)</span>
+ffplay -autoexit out_alice.wav
+
+<span class="code-comment"># Optional: add another speaker</span>
+python voice_cli.py enroll another_sample.wav bob
+
+<span class="code-comment"># Synthesize with the new speaker</span>
+python voice_cli.py speak bob "Testing a second voice" out_bob.wav
+
+<span class="code-comment"># Play the second output</span>
+ffplay -autoexit out_bob.wav</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Virtual environment activated</td><td>source venv/bin/activate</td></tr>
+            <tr><td>SQLite DB created</td><td>python init_db.py</td></tr>
+            <tr><td>CLI enroll succeeded (no error)</td><td>python voice_cli.py enroll sample.wav bob</td></tr>
+            <tr><td>Audio file generated and plays</td><td>ffplay -autoexit out_bob.wav</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>You did it!</h4>
+            <p>You now have a functional offline voice‑cloning CLI. Experiment with larger models, multi‑speaker training, or wrap it in a tiny FastAPI service for a web front‑end.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

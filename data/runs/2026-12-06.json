@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-06",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Secret Vault Clone with TypeScript and SQLite",
+      "source": "github_trending",
+      "url": "https://github.com/Infisical/infisical",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-06_simple-secret-vault-clone-with-typescript-sqlite.html",
+      "tagline": "A minimal working clone of Infisical for beginners",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "typescript",
+        "sqlite",
+        "express"
+      ]
+    },
+    {
+      "title": "Build a Local Voice Cloning CLI with Python",
+      "source": "github_trending",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-06_local-voice-cloning-cli-with-python.html",
+      "tagline": "A minimal clone of VoiceStudio for offline TTS",
+      "navbar_badge": "Beginner",
+      "est_minutes": 50,
+      "tags": [
+        "python",
+        "voice",
+        "cli"
+      ]
+    },
+    {
+      "title": "Build an ICM Folder‑Structure Generator in Python",
+      "source": "github_trending",
+      "url": "https://github.com/RinDig/icm-architect",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-06_icm-folder-structure-generator-python.html",
+      "tagline": "Create a minimal ICM workspace scaffold in 45 minutes",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 40,
+      "tags": [
+        "python",
+        "cli",
+        "filesystem"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1579116277580964072",
+    "1579116284547956869",
+    "1579116290440699935"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}

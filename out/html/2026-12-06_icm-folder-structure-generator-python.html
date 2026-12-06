@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: ICM Folder‑Structure Generator (Python)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">Beginner Friendly</div>
+    </nav>
+
+    <header>
+        <h1>ICM Folder‑Structure Generator (Python)</h1>
+        <p>Create a minimal ICM workspace scaffold in 45 minutes</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide. In this quick build you’ll craft a tiny Python utility that generates an ICM‑style folder structure – the same idea behind the RinDig/icm-architect project, but stripped down to the essentials.</p>
+        <p>We’ll use only the Python standard library and SQLite for a tiny metadata store, so you can run everything locally on any recent Python 3.x without paid services.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.9+ installed and <code>git</code> available on your PATH.</li>
+                <li>The real icm‑architect supports many forms and validation steps – this clone only creates a simple numbered pipeline and a catalog file.</li>
+                <li>Running the script in a directory that already contains a folder named <code>icm_workspace</code> will abort to avoid overwriting existing work.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Minimal ICM Generator Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME &amp; FILES</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">creates</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">stores config</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">Python CLI Generator</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">Folder Structure (icm_workspace)</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">SQLite metadata (optional)</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh directory for the generator and initialise a minimal Python package. We also spin up a virtual environment so the tool stays isolated from any global packages you might have. This step gives you a clean workspace to add code later.</p>
+                <p>The folder layout will look like: <code>icm_generator/</code> (source) and <code>icm_workspace/</code> (output). All subsequent phases will build inside <code>icm_generator</code>.</p>
+<div class="code-block"><pre><code>mkdir icm_generator &amp;&amp; cd icm_generator
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+mkdir -p icm_generator
+touch icm_generator/__init__.py</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Core model – define pipeline steps</h2>
+                <p>We store step names in a tiny list; each entry will become a numbered folder inside the workspace. The model also provides a helper to turn the list into the final directory tree, keeping the logic separate from the CLI entry point.</p>
+                <p>Keeping the data model small makes it easy to extend later – you could add descriptions, timestamps, or even a SQLite row for each step without touching the generator code.</p>
+                <p><strong>icm_generator/model.py</strong></p>
+<div class="code-block"><pre><code>"""Minimal data model for the ICM folder generator.
+We define a static list of pipeline step names and expose a function
+that creates a numbered folder for each step inside a target root.
+"""
+import os
+from pathlib import Path
+
+<span class="code-comment"># ---------------------------------------------------------------------</span>
+<span class="code-comment"># Define the pipeline – feel free to edit or extend this list.</span>
+<span class="code-comment"># ---------------------------------------------------------------------</span>
+PIPELINE_STEPS = [
+    "extract",
+    "transform",
+    "load",
+]
+
+def create_workspace(root: str = "icm_workspace") -&gt; Path:
+    """Create the workspace directory and numbered step folders.
+
+    Args:
+        root: Name of the top‑level folder to create.
+    Returns:
+        Path object pointing at the created workspace.
+    """
+    workspace = Path(root)
+    if workspace.exists():
+        raise FileExistsError(f"{root} already exists – aborting to avoid overwrite.")
+    workspace.mkdir()
+    for idx, step in enumerate(PIPELINE_STEPS, start=1):
+        step_dir = workspace / f"{idx:02d}_{step}"
+        step_dir.mkdir()
+    return workspace</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: CLI to generate folders and catalog</h2>
+                <p>In this step we turn the scaffold into a usable command‑line tool. The script will create a top‑level directory called <code>icm_workspace</code>, then generate a series of numbered subfolders (step_01, step_02, …) that represent individual ICM steps. After the folders are in place it writes an <code>AGENTS.md</code> file that lists each step with a relative markdown link, giving you a quick catalog you can open in any editor or viewer.</p>
+                <p>We keep the implementation tiny and dependency‑free so it works in a fresh virtual environment. The CLI accepts a single optional argument <code>--steps</code> to control how many step folders are created; if you run it twice it will detect the existing workspace and abort with a clear message, preventing accidental overwrites.</p>
+                <p><strong>icm_generator/main.py</strong></p>
+<div class="code-block"><pre><code>import argparse, os, sys
+
+def create_workspace(base='icm_workspace', steps=5):
+    if os.path.exists(base):
+        print(f"Error: '{base}' already exists. Abort to avoid overwriting.")
+        sys.exit(1)
+    os.makedirs(base)
+    catalog_lines = ['# AGENTS.md – ICM Step Catalog', '']
+    for i in range(1, steps+1):
+        folder = f'step_{i:02d}'
+        path = os.path.join(base, folder)
+        os.makedirs(path)
+        catalog_lines.append(f"- [{folder}]({folder})")
+    catalog_path = os.path.join(base, 'AGENTS.md')
+    with open(catalog_path, 'w') as f:
+        f.write('\n'.join(catalog_lines))
+    print(f"Workspace '{base}' with {steps} steps created.")
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Generate ICM workspace scaffold')
+    parser.add_argument('--steps', type=int, default=5, help='Number of step folders to create')
+    args = parser.parse_args()
+    create_workspace(steps=args.steps)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now that the generator is ready, activate the virtual environment you set up in earlier phases and run the module as a script. The command will create the <code>icm_workspace</code> directory in your current working folder and populate it with the requested number of step subfolders and the catalog file.</p>
+                <p>If you need a different number of steps, just pass the <code>--steps</code> flag; otherwise the default of five steps is sufficient for a quick test.</p>
+<div class="code-block"><pre><code>source venv/bin/activate
+python -m icm_generator.main --steps 5</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>After execution, inspect the generated tree and open <code>AGENTS.md</code> to confirm that each step folder is listed with a proper relative link. The simple layout makes it easy to add more content later – for example you could drop a <code>README.md</code> into each step folder or extend the script to write step metadata into a SQLite database.</p>
+                <p>Feel free to experiment: modify <code>model.py</code> (if you added one) to define richer step attributes, or enhance this CLI to accept a custom workspace name. The core generator remains unchanged, so you can always rerun it on a fresh directory.</p>
+<div class="code-block"><pre><code>tree icm_workspace
+cat icm_workspace/AGENTS.md</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Folder tree shows numbered steps under icm_workspace</td><td>tree icm_workspace</td></tr>
+            <tr><td>AGENTS.md lists each step with a relative link</td><td>cat icm_workspace/AGENTS.md</td></tr>
+            <tr><td>Running the script twice aborts with a clear message</td><td>python -m icm_generator.main</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional ICM scaffold. Experiment by adding a simple <code>README.md</code> inside each step folder or by persisting step metadata in the optional SQLite DB. Happy structuring!</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

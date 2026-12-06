@@ -1139,6 +1139,24 @@
       "title": "Build a Self‑Hosted WhatsApp‑Style CRM Dashboard with wacrm",
       "source_url": "https://github.com/ArnasDon/wacrm",
       "slug": "2026-12-05_self-hosted-whatsapp-style-crm-mini-clone.html"
+    },
+    {
+      "date": "2026-12-06T12:36:59+00:00",
+      "title": "Build a Simple Secret Vault Clone with TypeScript and SQLite",
+      "source_url": "https://github.com/Infisical/infisical",
+      "slug": "2026-12-06_simple-secret-vault-clone-with-typescript-sqlite.html"
+    },
+    {
+      "date": "2026-12-06T12:41:10+00:00",
+      "title": "Build a Local Voice Cloning CLI with Python",
+      "source_url": "https://github.com/debpalash/VoiceStudio",
+      "slug": "2026-12-06_local-voice-cloning-cli-with-python.html"
+    },
+    {
+      "date": "2026-12-06T12:44:19+00:00",
+      "title": "Build an ICM Folder‑Structure Generator in Python",
+      "source_url": "https://github.com/RinDig/icm-architect",
+      "slug": "2026-12-06_icm-folder-structure-generator-python.html"
     }
   ]
 }
