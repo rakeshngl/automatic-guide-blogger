@@ -1157,6 +1157,24 @@
       "title": "Build an ICM Folder‑Structure Generator in Python",
       "source_url": "https://github.com/RinDig/icm-architect",
       "slug": "2026-12-06_icm-folder-structure-generator-python.html"
+    },
+    {
+      "date": "2026-12-07T12:36:49+00:00",
+      "title": "Build a Terminal Agent Orchestrator Mini‑Tool with axel.md",
+      "source_url": "https://www.producthunt.com/r/7QBNO4SPNFWPBT?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-07_terminal-agent-orchestrator-mini-tool.html"
+    },
+    {
+      "date": "2026-12-07T12:40:31+00:00",
+      "title": "Build a Website‑to‑CLI Converter with OpenCLI",
+      "source_url": "https://github.com/jackwener/OpenCLI",
+      "slug": "2026-12-07_website-to-cli-converter-mini-opencli.html"
+    },
+    {
+      "date": "2026-12-07T12:45:48+00:00",
+      "title": "Build an Interactive Diagram Generator with archify",
+      "source_url": "https://github.com/tt-a1i/archify",
+      "slug": "2026-12-07_interactive-diagram-generator-clone.html"
     }
   ]
 }

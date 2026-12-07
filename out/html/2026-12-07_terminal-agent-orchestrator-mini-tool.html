@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Terminal Agent Orchestrator Mini‑Tool</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Terminal Agent Orchestrator Mini‑Tool</h1>
+        <p>Agent orchestration in the terminal, designed for Rex</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide. In this quick‑fire tutorial we’ll build a minimal terminal‑based agent orchestrator inspired by axel.md, letting you run simple “agents” (shell commands) defined in a SQLite store.</p>
+        <p>You’ll finish a working prototype in about 45 minutes using only Python’s standard library and the free SQLite engine – no paid APIs required.</p>
+
+        <div class="fix-box">
+            <h4>Before you start…</h4>
+            <ul>
+                <li>You need Python 3.10+ installed and <code>git</code> for cloning the repo.</li>
+                <li>The clone only supports synchronous shell agents; the real axel.md handles async, networking, and AI‑driven routing – those are omitted here.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Component Overview</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">reads/writes</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">executes commands</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">Orchestrator CLI</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite DB (agents)</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">System Shell</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh folder, initialise a git repo, and add a tiny helper script. This gives us a clean workspace and version control before we start writing code.</p>
+                <p><strong>setup.sh</strong></p>
+<div class="code-block"><pre><code><span class="code-comment">#!/usr/bin/env bash</span>
+set -e
+<span class="code-comment"># Create project directory</span>
+mkdir -p terminal-agent &amp;&amp; cd terminal-agent
+<span class="code-comment"># Initialise git</span>
+git init -q
+<span class="code-comment"># Create a tiny helper that prints its arguments (used by agents later)</span>
+cat &gt; helper.sh &lt;&lt;'EOF'
+<span class="code-comment">#!/usr/bin/env bash</span>
+<span class="code-comment"># Echo received arguments – simple placeholder agent</span>
+printf "Helper received: %s\n" "$@"
+EOF
+chmod +x helper.sh
+<span class="code-comment"># Commit initial scaffold</span>
+git add .
+git commit -m "Initial scaffold with helper script" --quiet
+echo "Scaffold ready. Run ./setup.sh again to reset if needed."</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model (SQLite)</h2>
+                <p>On first run we create a SQLite file with a simple <code>agents</code> table and seed two example agents. The table stores a name and the shell command each agent will run.</p>
+                <p><strong>main.py</strong></p>
+<div class="code-block"><pre><code>import os
+import sqlite3
+
+DB_PATH = os.path.join(os.path.dirname(__file__), 'agents.db')
+
+def init_db():
+    <span class="code-comment"># Connect (creates file if missing) and ensure table exists</span>
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('''
+        CREATE TABLE IF NOT EXISTS agents (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL UNIQUE,
+            command TEXT NOT NULL
+        )
+    ''')
+    <span class="code-comment"># Seed example agents if table empty</span>
+    cur.execute('SELECT COUNT(*) FROM agents')
+    if cur.fetchone()[0] == 0:
+        agents = [
+            ('list_files', 'ls -la'),
+            ('show_helper', './helper.sh Hello World')
+        ]
+        cur.executemany('INSERT INTO agents (name, command) VALUES (?,?)', agents)
+        print('Seeded example agents.')
+    conn.commit()
+    conn.close()
+
+if __name__ == '__main__':
+    init_db()
+    print(f'Database initialized at {DB_PATH}')</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Core orchestrator (CLI)</h2>
+                <p>In this phase we build the heart of the mini‑tool: a tiny command‑line interface that lets you list, add, and run agents. Each agent is just a name and a shell command stored in a local SQLite database, so the orchestrator can persist across runs. We use Python's standard library only, keeping the code easy to read and modify for beginners. The CLI will be invoked through a helper script, but it works directly with <code>python main.py</code> as well.</p>
+                <p><strong>main.py</strong></p>
+<div class="code-block"><pre><code><span class="code-comment">#!/usr/bin/env python3</span>
+import argparse, sqlite3, subprocess, sys, os
+DB='agents.db'
+def init_db():
+    conn=sqlite3.connect(DB)
+    c=conn.cursor()
+    c.execute('CREATE TABLE IF NOT EXISTS agents(name TEXT PRIMARY KEY, cmd TEXT)')
+    <span class="code-comment"># seed two simple agents if they don't exist</span>
+    for name,cmd in [('list','python main.py list'),('hello','echo Hello from UVF IT')]:
+        c.execute('INSERT OR IGNORE INTO agents VALUES(?,?)',(name,cmd))
+    conn.commit(); conn.close()
+
+def list_agents():
+    conn=sqlite3.connect(DB); c=conn.cursor()
+    for row in c.execute('SELECT name,cmd FROM agents'):
+        print(f"{row[0]:&lt;10} -&gt; {row[1]}")
+    conn.close()
+
+def add_agent(name,cmd):
+    conn=sqlite3.connect(DB); c=conn.cursor()
+    c.execute('INSERT OR REPLACE INTO agents VALUES(?,?)',(name,cmd))
+    conn.commit(); conn.close()
+    print(f"Agent '{name}' added.")
+
+def run_agent(name):
+    conn=sqlite3.connect(DB); c=conn.cursor()
+    cur=c.execute('SELECT cmd FROM agents WHERE name=?',(name,))
+    row=cur.fetchone()
+    conn.close()
+    if not row:
+        print(f"No agent named '{name}'."); sys.exit(1)
+    cmd=row[0]
+    print(f"Running {name}: {cmd}")
+    subprocess.run(cmd, shell=True)
+
+def main():
+    init_db()
+    p=argparse.ArgumentParser(prog='uvf-orchestrator')
+    sub=p.add_subparsers(dest='action')
+    sub.add_parser('list')
+    add=sub.add_parser('add')
+    add.add_argument('name'); add.add_argument('cmd')
+    run=sub.add_parser('run'); run.add_argument('name')
+    args=p.parse_args()
+    if args.action=='list': list_agents()
+    elif args.action=='add': add_agent(args.name,args.cmd)
+    elif args.action=='run': run_agent(args.name)
+    else: p.print_help()
+if __name__=='__main__': main()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now we give you a tiny shell wrapper that mirrors how the real tool would be called from a terminal. The script forwards any arguments to the Python orchestrator, making the workflow as simple as <code>./run.sh list</code>. It also ensures the script is executable on Unix‑like systems, so you can test everything with a single command line.</p>
+                <p><strong>run.sh</strong></p>
+<div class="code-block"><pre><code><span class="code-comment">#!/usr/bin/env bash</span>
+<span class="code-comment"># Forward all arguments to the Python CLI</span>
+DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" &amp;&amp; pwd)
+python3 "$DIR/main.py" "$@"</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify &amp; extend</h2>
+                <p>With the CLI and helper script in place, it's time to see the orchestrator in action. First, list the seeded agents, then add a custom one and run it to confirm the database wiring works. From here you can expand by adding agents that call APIs, invoke AI models, or even spin up a tiny web UI that talks to this backend.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Verify seeded agents</span>
+./run.sh list
+<span class="code-comment"># Add a new test agent</span>
+./run.sh add test "echo test ok"
+<span class="code-comment"># Run the newly added agent</span>
+./run.sh run test
+<span class="code-comment"># Optional: extend with a real command, e.g., list files</span>
+./run.sh add lsfiles "ls -1"
+./run.sh run lsfiles</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Project folder contains <code>main.py</code>, <code>run.sh</code>, and <code>agents.db</code> after first execution</td><td>ls -1 | grep -E 'main.py|run.sh|agents.db'</td></tr>
+            <tr><td><code>list</code> command prints at least the seeded agents (<code>list</code> and <code>hello</code>)</td><td>./run.sh list</td></tr>
+            <tr><td>Custom agent added and executed prints its message</td><td>./run.sh add test "echo test ok" &amp;&amp; ./run.sh run test</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional terminal agent orchestrator. Feel free to enrich it with async execution, LLM‑driven routing, or a tiny web UI – all on top of this simple foundation.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

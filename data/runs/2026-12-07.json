@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Terminal Agent Orchestrator Mini‑Tool with axel.md",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/7QBNO4SPNFWPBT?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-07_terminal-agent-orchestrator-mini-tool.html",
+      "tagline": "Agent orchestration in the terminal, designed for Rex",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "cli",
+        "ai-agents"
+      ]
+    },
+    {
+      "title": "Build a Website‑to‑CLI Converter with OpenCLI",
+      "source": "github_trending",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-07_website-to-cli-converter-mini-opencli.html",
+      "tagline": "Turn any URL into a simple command‑line interface",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 50,
+      "tags": [
+        "nodejs",
+        "cli",
+        "web-scraping"
+      ]
+    },
+    {
+      "title": "Build an Interactive Diagram Generator with archify",
+      "source": "github_trending",
+      "url": "https://github.com/tt-a1i/archify",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-07_interactive-diagram-generator-clone.html",
+      "tagline": "A minimal Archify-inspired web app in 45 minutes",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 55,
+      "tags": [
+        "react",
+        "javascript",
+        "visualization"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1579479045265952950",
+    "1579479053180735529",
+    "1579479058482335774"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
