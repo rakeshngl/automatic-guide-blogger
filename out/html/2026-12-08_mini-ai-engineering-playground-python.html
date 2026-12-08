@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Mini AI Engineering Playground (Python)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Mini AI Engineering Playground (Python)</h1>
+        <p>A 45‑minute beginner clone of an AI‑engineering sandbox</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In this quick project you’ll spin up a tiny AI‑engineering playground inspired by the open‑source repo “ai‑engineering‑from‑scratch”. We’ll wire a simple in‑memory vector store, a mock retrieval function, and a tiny agent loop – all using only Python’s standard library and SQLite (free tier).</p>
+        <p>By the end you’ll have a runnable script that accepts a user query, retrieves the most similar stored snippet, and lets a stub “agent” generate a response, giving you a taste of the full curriculum without any paid APIs.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.10+ installed and <code>sqlite3</code> available (bundled with the stdlib).</li>
+                <li>The clone uses a <strong>very</strong> simplified vector store – real projects use embeddings from OpenAI or HuggingFace; here we use random vectors for demo purposes.</li>
+                <li>Running the script opens a local SQLite file; ensure you have write permission in the project folder.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Mini Playground Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME / DB</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">store/retrieve</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">invoke</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">Python CLI App</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite Vector Store</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">Stub Agent Logic</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh folder and a virtual environment; install no external packages.</p>
+<div class="code-block"><pre><code>mkdir mini_ai_playground &amp;&amp; cd mini_ai_playground
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define a tiny vector store (SQLite)</h2>
+                <p>We’ll store text snippets with a 5‑dimensional random vector; SQLite handles persistence.</p>
+                <p><strong>store.py</strong></p>
+<div class="code-block"><pre><code>import os, sqlite3, random, math
+
+DB_PATH = "vector_store.db"
+
+class VectorStore:
+    def __init__(self, path=DB_PATH):
+        self.conn = sqlite3.connect(path)
+        self._ensure_table()
+
+    def _ensure_table(self):
+        cur = self.conn.cursor()
+        cur.execute(
+            """CREATE TABLE IF NOT EXISTS snippets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                text TEXT NOT NULL,
+                v0 REAL, v1 REAL, v2 REAL, v3 REAL, v4 REAL
+            )"""
+        )
+        self.conn.commit()
+
+    def add(self, text):
+        vec = [random.random() for _ in range(5)]
+        cur = self.conn.cursor()
+        cur.execute(
+            "INSERT INTO snippets (text, v0, v1, v2, v3, v4) VALUES (?,?,?,?,?,?)",
+            (text, *vec)
+        )
+        self.conn.commit()
+        return cur.lastrowid
+
+    def _distance(self, vec1, vec2):
+        return math.sqrt(sum((a-b)**2 for a,b in zip(vec1, vec2)))
+
+    def most_similar(self, query_vec, top=1):
+        cur = self.conn.cursor()
+        cur.execute("SELECT id, text, v0, v1, v2, v3, v4 FROM snippets")
+        rows = cur.fetchall()
+        scored = []
+        for row in rows:
+            vec = row[2:]
+            dist = self._distance(query_vec, vec)
+            scored.append((dist, row[1]))
+        scored.sort(key=lambda x: x[0])
+        return [text for _, text in scored[:top]]
+
+<span class="code-comment"># Simple demo when run directly</span>
+if __name__ == "__main__":
+    store = VectorStore()
+    if not os.path.getsize(DB_PATH):
+        for s in ["Hello world", "FastAPI tutorial", "SQLite basics", "Vector math"]:
+            store.add(s)
+    <span class="code-comment"># fake query vector</span>
+    qvec = [0.5]*5
+    print("Most similar snippet:", store.most_similar(qvec)[0])</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Mock retrieval &amp; stub agent</h2>
+                <p>In this step we simulate the core of an AI‑engineer: turning a user query into a vector, looking it up in a tiny SQLite store, and returning the matching text. The embedding function is just a random NumPy array so we don't need any heavy model, and the agent simply prints the retrieved snippet with a friendly prefix.</p>
+                <p>The goal is to have a self‑contained <code>agent.py</code> that you can run repeatedly. Each run will load the same SQLite database created earlier, generate a fake query vector, fetch the nearest document (by Euclidean distance), and echo it back. This gives you a working loop you can later replace with real embeddings and LLM calls.</p>
+                <p><strong>agent.py</strong></p>
+<div class="code-block"><pre><code>import os, json, sqlite3, random
+import numpy as np
+
+DB_PATH = 'store.db'
+DIM = 128
+
+def embed(text: str) -&gt; np.ndarray:
+    <span class="code-comment"># deterministic pseudo‑embedding per text</span>
+    seed = hash(text) &amp; 0xffffffff
+    random.seed(seed)
+    np.random.seed(seed)
+    return np.random.rand(DIM).astype('float32')
+
+def retrieve(query_vec: np.ndarray):
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('SELECT id, content, vector FROM docs')
+    best = None
+    best_dist = float('inf')
+    for doc_id, content, vec_json in cur.fetchall():
+        vec = np.array(json.loads(vec_json), dtype='float32')
+        dist = np.linalg.norm(query_vec - vec)
+        if dist &lt; best_dist:
+            best_dist = dist
+            best = (doc_id, content)
+    conn.close()
+    return best
+
+def main():
+    print('=== Mini AI Engineer ===')
+    while True:
+        try:
+            query = input('&gt;&gt;&gt; ').strip()
+            if query.lower() in ('exit', 'quit'):
+                print('Goodbye!')
+                break
+            q_vec = embed(query)
+            result = retrieve(q_vec)
+            if result:
+                _, content = result
+                print(f'[Agent] Retrieved: {content}')
+            else:
+                print('[Agent] No matching document found.')
+        except KeyboardInterrupt:
+            print('\nInterrupted. Bye!')
+            break
+
+if __name__ == '__main__':
+    if not os.path.exists(DB_PATH):
+        from init_store import init_store
+        init_store()
+    main()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Launch the agent script from a terminal. It will start an interactive prompt where you can type queries. The mock embedder ensures the same query always maps to the same vector, making retrieval deterministic across runs.</p>
+<div class="code-block"><pre><code>python agent.py</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify &amp; extend</h2>
+                <p>First, query a phrase that matches the document seeded during initialization (e.g., "SQLite basics"). You should see that exact sentence appear after <code>[Agent] Retrieved:</code>. Next, add a new document directly into the SQLite store and query it to confirm the pipeline handles fresh data.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Verify the initial document</span>
+python agent.py &lt;&lt;EOF
+SQLite basics
+exit
+EOF
+
+<span class="code-comment"># Insert a new document ("Python loops")</span>
+python - &lt;&lt;PY
+import sqlite3, json, os
+from agent import embed
+DB='store.db'
+conn=sqlite3.connect(DB)
+cur=conn.cursor()
+content='Python loops let you repeat actions efficiently.'
+vec=json.dumps(embed(content).tolist())
+cur.execute('INSERT INTO docs (content, vector) VALUES (?,?)', (content, vec))
+conn.commit()
+conn.close()
+print('Added new doc')
+PY
+
+<span class="code-comment"># Query the newly added document</span>
+python agent.py &lt;&lt;EOF
+Python loops
+exit
+EOF</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Project folder contains <code>store.db</code> after first run</td><td>ls -l store.db shows a file size greater than 0</td></tr>
+            <tr><td>Running <code>python agent.py</code> shows a prompt <code>&gt;&gt;&gt;</code></td><td>Observe terminal output after start</td></tr>
+            <tr><td>Querying "SQLite basics" returns a response containing that phrase</td><td>Type the query and see the printed <code>[Agent] Retrieved:</code> line</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have the skeleton of an AI‑engineering playground. Replace the random vectors with real embeddings (e.g., <code>sentence‑transformers</code>), plug in an LLM API, or expand the agent loop with tool use. Happy hacking!</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

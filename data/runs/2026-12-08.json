@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-08",
+  "status": "partial",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Personal AI Assistant UI (Buffy‑style) with React and OpenAI API",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/RD6EF55BQSF572?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "failed: schema mismatch: 9 validation errors for GuidePart1\nphases.1\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value='{title', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.2\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value=':', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.3\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value='Phase 2: Data model & DB init', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.4\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value='prose', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.5\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value=':', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.6\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value=['A tiny SQLite table sto...e any request hits it.'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.7\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value='code_blocks', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.8\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value=':', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type\nphases.9\n  Input should be a valid dictionary or instance of Phase [type=model_type, input_value=[{'lang': 'javascript', '...);\\n  return db;\\n}\\n\"}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/model_type"
+    },
+    {
+      "title": "Build a Chrome DevTools‑style Debug Panel for Coding Agents with TypeScript",
+      "source": "github_trending",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-08_chrome-devtools-style-debug-panel-clone.html",
+      "tagline": "A tiny TypeScript‑Node server that lets a coding agent control Chrome via a simple API",
+      "navbar_badge": "Beginner",
+      "est_minutes": 50,
+      "tags": [
+        "typescript",
+        "chrome-extension",
+        "ai"
+      ]
+    },
+    {
+      "title": "Build a Mini AI Engineering Playground from Scratch (Python)",
+      "source": "github_trending",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-08_mini-ai-engineering-playground-python.html",
+      "tagline": "A 45‑minute beginner clone of an AI‑engineering sandbox",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 55,
+      "tags": [
+        "python",
+        "fastapi",
+        "ml"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1579841483736088689",
+    "1579841489054466210"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 2
+}
