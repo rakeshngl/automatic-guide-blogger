@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-09",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple ChatGPT‑like Bot with LangBot and SQLite",
+      "source": "github_trending",
+      "url": "https://github.com/langbot-app/LangBot",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-09_simple-chatgpt-like-bot-with-langbot-and-sqlite.html",
+      "tagline": "Build a minimal AI chat bot in 45 min using Python, FastAPI, and SQLite",
+      "navbar_badge": "Beginner",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "sqlite",
+        "chatbot"
+      ]
+    },
+    {
+      "title": "Build a Local LLM Playground with UnsloTH UI",
+      "source": "github_trending",
+      "url": "https://github.com/unslothai/unsloth",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-09_local-llm-playground-with-a-tiny-ui.html",
+      "tagline": "A beginner‑friendly clone of Unsloth’s desktop playground using FastAPI and vanilla JS",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "python",
+        "llm",
+        "ui"
+      ]
+    },
+    {
+      "title": "Build a Tiny Agent Harness with Ruflo and TypeScript",
+      "source": "github_trending",
+      "url": "https://github.com/ruvnet/ruflo",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-09_tiny-agent-harness-with-ruflo-typescript.html",
+      "tagline": "A 45‑minute clone of Ruflo’s core agent runner",
+      "navbar_badge": "🚀",
+      "est_minutes": 45,
+      "tags": [
+        "typescript",
+        "agents",
+        "workflow"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1580203346512318536",
+    "1580203351306535203",
+    "1580203356004159648"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}

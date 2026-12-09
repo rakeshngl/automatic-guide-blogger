@@ -1187,6 +1187,24 @@
       "title": "Build a Mini AI Engineering Playground from Scratch (Python)",
       "source_url": "https://github.com/rohitg00/ai-engineering-from-scratch",
       "slug": "2026-12-08_mini-ai-engineering-playground-python.html"
+    },
+    {
+      "date": "2026-12-09T12:34:24+00:00",
+      "title": "Build a Simple ChatGPT‑like Bot with LangBot and SQLite",
+      "source_url": "https://github.com/langbot-app/LangBot",
+      "slug": "2026-12-09_simple-chatgpt-like-bot-with-langbot-and-sqlite.html"
+    },
+    {
+      "date": "2026-12-09T12:38:35+00:00",
+      "title": "Build a Local LLM Playground with UnsloTH UI",
+      "source_url": "https://github.com/unslothai/unsloth",
+      "slug": "2026-12-09_local-llm-playground-with-a-tiny-ui.html"
+    },
+    {
+      "date": "2026-12-09T12:43:55+00:00",
+      "title": "Build a Tiny Agent Harness with Ruflo and TypeScript",
+      "source_url": "https://github.com/ruvnet/ruflo",
+      "slug": "2026-12-09_tiny-agent-harness-with-ruflo-typescript.html"
     }
   ]
 }
