@@ -1205,6 +1205,24 @@
       "title": "Build a Tiny Agent Harness with Ruflo and TypeScript",
       "source_url": "https://github.com/ruvnet/ruflo",
       "slug": "2026-12-09_tiny-agent-harness-with-ruflo-typescript.html"
+    },
+    {
+      "date": "2026-12-10T12:34:49+00:00",
+      "title": "Build a MiniMax Code‑Inspired Token‑Efficient AI Coding Assistant with TypeScript",
+      "source_url": "https://www.producthunt.com/r/5MLXM3RVVFT65U?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-10_minimax-code-inspired-token-efficient-ai-assistant-ts.html"
+    },
+    {
+      "date": "2026-12-10T12:39:13+00:00",
+      "title": "Build a Local Context‑Mode Plugin to Filter AI Agent Output with JavaScript",
+      "source_url": "https://github.com/mksglu/context-mode",
+      "slug": "2026-12-10_local-context-mode-plugin-clone.html"
+    },
+    {
+      "date": "2026-12-10T12:44:46+00:00",
+      "title": "Build a Basic Hermes‑Agent Chatbot in Python",
+      "source_url": "https://github.com/NousResearch/hermes-agent",
+      "slug": "2026-12-10_build-a-minimal-hermes-agent-style-chatbot-in-python.html"
     }
   ]
 }

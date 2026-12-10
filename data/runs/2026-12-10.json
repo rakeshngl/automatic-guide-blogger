@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-10",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a MiniMax Code‑Inspired Token‑Efficient AI Coding Assistant with TypeScript",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/5MLXM3RVVFT65U?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-10_minimax-code-inspired-token-efficient-ai-assistant-ts.html",
+      "tagline": "A lightweight TypeScript‑based coding helper using a local LLM stub",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 45,
+      "tags": [
+        "typescript",
+        "llm",
+        "cli"
+      ]
+    },
+    {
+      "title": "Build a Local Context‑Mode Plugin to Filter AI Agent Output with JavaScript",
+      "source": "github_trending",
+      "url": "https://github.com/mksglu/context-mode",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-10_local-context-mode-plugin-clone.html",
+      "tagline": "Filter AI agent output locally with a tiny Node.js helper",
+      "navbar_badge": "beta",
+      "est_minutes": 40,
+      "tags": [
+        "javascript",
+        "sqlite",
+        "plugin"
+      ]
+    },
+    {
+      "title": "Build a Basic Hermes‑Agent Chatbot in Python",
+      "source": "github_trending",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-10_build-a-minimal-hermes-agent-style-chatbot-in-python.html",
+      "tagline": "A 45‑minute beginner guide to a self‑contained AI chat service",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "python",
+        "agent",
+        "chatbot"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1580565939676774462",
+    "1580565944974049340",
+    "1580565949747306559"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
