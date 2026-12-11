@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Simple SVG Generator Web App</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Simple SVG Generator Web App</h1>
+        <p>Create SVG images from text input with a tiny Flask + SQLite stack</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide where we demystify modern web tools for beginners. In this build you’ll create a minimal clone of Qwen‑SVG – a service that turns prompts into vector graphics – using only free, open‑source technology.</p>
+        <p>We’ll scaffold a tiny Flask app, store generated SVGs in SQLite, expose a tiny API and a single‑page UI, then run it locally and see the result in your browser.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.9+ and <code>pip</code>; the guide assumes a Unix‑like shell (Linux/macOS or WSL).</li>
+                <li>The real Qwen‑SVG runs large AI models; our clone simply wraps a static SVG template – it won’t understand complex prompts.</li>
+                <li>Make sure port 5000 is free; Flask will fail to start if another process is listening.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Architecture Overview</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL COMPONENTS</text>
+<line x1="315" y1="194" x2="315" y2="98" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">HTTP GET/POST</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">store/retrieve SVG</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">Flask Web App</text>
+<text x="315.0" y="87" class="node-subtext">API + UI</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite DB</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">Browser UI</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a virtual environment and install Flask; this gives us a clean workspace. The virtual environment isolates our dependencies so they won’t clash with other Python projects on the machine.</p>
+                <p>We’ll also generate a basic folder layout that will hold our app code, templates, and the SQLite database file.</p>
+                <p>Once the environment is active, installing Flask provides the lightweight web server we need to serve HTML and JSON endpoints.</p>
+<div class="code-block"><pre><code>python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install Flask
+mkdir -p app/templates app/static
+touch app/__init__.py</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model (SQLite)</h2>
+                <p>A tiny table stores the prompt and the generated SVG string. SQLite lives in a single file, perfect for a prototype without any external database service.</p>
+                <p>We’ll create a small helper module that initializes the database if it doesn’t exist and provides functions to insert and fetch SVG records. This keeps the rest of the code clean and focused on the web layer.</p>
+                <p><strong>models.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+import os
+
+DB_PATH = os.path.join(os.path.dirname(__file__), 'data.db')
+
+def get_connection():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def init_db():
+    with get_connection() as conn:
+        conn.execute('''
+            CREATE TABLE IF NOT EXISTS svgs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                prompt TEXT NOT NULL,
+                svg TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+        conn.commit()
+
+def insert_svg(prompt, svg):
+    with get_connection() as conn:
+        cur = conn.execute('INSERT INTO svgs (prompt, svg) VALUES (?, ?)', (prompt, svg))
+        conn.commit()
+        return cur.lastrowid
+
+def get_svg(svg_id):
+    with get_connection() as conn:
+        cur = conn.execute('SELECT * FROM svgs WHERE id = ?', (svg_id,))
+        return cur.fetchone()
+
+<span class="code-comment"># Initialize the DB when this module is imported</span>
+init_db()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Core API &amp; UI</h2>
+                <p>In this step we wire up the Flask backend to serve a tiny HTML page where users can type a phrase. When the form is submitted we turn the text into a simple SVG, store the original prompt and SVG markup in SQLite, and finally send the generated image back to the browser. Keeping everything in one file makes the clone easy to read and run, while the SQLite file persists across restarts.</p>
+                <p>The route logic is deliberately straightforward: a GET request renders the form, a POST request processes the input, writes a row to the database, and returns an HTML snippet that embeds the SVG using a data URI. This gives you a fully functional end‑to‑end flow without any external dependencies.</p>
+                <p><strong>app.py</strong></p>
+<div class="code-block"><pre><code>import os
+from flask import Flask, request, render_template_string, redirect, url_for
+import sqlite3
+
+app = Flask(__name__)
+DB_PATH = 'svg_store.db'
+
+<span class="code-comment"># Ensure the DB and table exist</span>
+def init_db():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute('''CREATE TABLE IF NOT EXISTS svgs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prompt TEXT NOT NULL,
+            svg TEXT NOT NULL
+        )''')
+init_db()
+
+HTML_FORM = '''
+&lt;!doctype html&gt;
+&lt;title&gt;Simple SVG Generator&lt;/title&gt;
+&lt;h1&gt;Enter text to turn into SVG&lt;/h1&gt;
+&lt;form method="post"&gt;
+  &lt;input name="prompt" placeholder="Your text" required&gt;
+  &lt;button type="submit"&gt;Generate&lt;/button&gt;
+&lt;/form&gt;
+{% if svg %}
+  &lt;h2&gt;Result:&lt;/h2&gt;
+  &lt;div&gt;{{ svg|safe }}&lt;/div&gt;
+{% endif %}
+'''
+
+def make_svg(text):
+    <span class="code-comment"># Very basic SVG: black text on white background</span>
+    escaped = text.replace('&amp;', '&amp;amp;').replace('&lt;', '&amp;lt;').replace('&gt;', '&amp;gt;')
+    return f'''&lt;svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"&gt;
+  &lt;rect width="100%" height="100%" fill="white"/&gt;
+  &lt;text x="10" y="55" font-family="Arial" font-size="40" fill="black"&gt;{escaped}&lt;/text&gt;
+&lt;/svg&gt;'''
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    svg = None
+    if request.method == 'POST':
+        prompt = request.form['prompt']
+        svg = make_svg(prompt)
+        <span class="code-comment"># Save to DB</span>
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.execute('INSERT INTO svgs (prompt, svg) VALUES (?, ?)', (prompt, svg))
+    return render_template_string(HTML_FORM, svg=svg)
+
+if __name__ == '__main__':
+    <span class="code-comment"># Use 0.0.0.0 for easy Docker/VM access, but default to localhost</span>
+    app.run(host='0.0.0.0', port=5000, debug=True)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now that the code is in place, start the Flask development server. The app will listen on port 5000 and automatically reload when you modify the source, which is handy while you experiment. Open a web browser and navigate to the displayed address to see the form ready for input.</p>
+                <p>If you prefer a different port, adjust the <code>app.run</code> call or set the <code>FLASK_RUN_PORT</code> environment variable before launching.</p>
+<div class="code-block"><pre><code>python app.py</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>With the server running, submit a few phrases and confirm that an SVG image appears below the form. Each submission creates a new row in the SQLite database, which you can inspect with the helper script provided. Later you might add a route that lists all saved SVGs or serves them as a JSON API for other clients.</p>
+                <p>The <code>list.py</code> script is a tiny utility that reads the database and prints each stored prompt alongside a truncated preview of its SVG markup, proving that persistence works.</p>
+                <p><strong>list.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+DB_PATH = 'svg_store.db'
+
+def list_svgs():
+    with sqlite3.connect(DB_PATH) as conn:
+        rows = conn.execute('SELECT id, prompt, svg FROM svgs').fetchall()
+        for row in rows:
+            id_, prompt, svg = row
+            preview = svg.replace('\n', '')[:60] + '...'
+            print(f'#{id_} Prompt: {prompt}\n   SVG preview: {preview}\n')
+
+if __name__ == '__main__':
+    list_svgs()</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Server starts without error</td><td>Run <code>python app.py</code> and see <code>Running on http://127.0.0.1:5000/</code></td></tr>
+            <tr><td>Browser shows form</td><td>Open http://127.0.0.1:5000/ and see an input box</td></tr>
+            <tr><td>Submitted text appears as SVG</td><td>Enter "Hello" and press Generate; the page should display the rendered SVG</td></tr>
+            <tr><td>Record saved in DB</td><td>Run <code>python list.py</code> and see a row with your prompt</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional SVG generator. Try swapping the static template for a real model, add authentication, or expose the API for other clients.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

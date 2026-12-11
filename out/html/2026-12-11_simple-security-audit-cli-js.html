@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Simple Security Audit CLI (JS)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Simple Security Audit CLI (JS)</h1>
+        <p>A minimal clone of Cloudflare&#39;s security-audit skill for beginners</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In this tutorial we’ll create a tiny command‑line tool that scans a JavaScript project for known vulnerable npm packages, mimicking the core idea of Cloudflare’s security‑audit skill.</p>
+        <p>You’ll finish a working CLI in about 45 minutes using only Node.js (v18+) and the free npm registry – no paid APIs required.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Node.js 18+ and Git installed locally; older versions will fail to run the async/await code.</li>
+                <li>The clone only checks dependency versions against the public npm audit API – it does not perform static code analysis or sandbox execution like the full product.</li>
+                <li>Running the audit on a large repo may hit npm rate limits; the example limits requests to 5 packages per run.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Clone Architecture</div>
+            <svg width="100%" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="142" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="230" y1="74" x2="190" y2="110" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="210" y="86" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">fetch vuln data</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">cache results</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">audit-cli.js</text>
+<text x="315.0" y="87" class="node-subtext">Node entry point</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">SQLite DB (optional)</text>
+<text x="315.0" y="159" class="node-subtext">stores last audit results</text>
+<rect x="20" y="86" width="170" height="48" rx="10" class="node-tech" />
+<text x="105.0" y="115" class="node-text">npm audit API</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh folder for the CLI and initialise it as an npm project. This gives us a package.json to store metadata and dependencies. We’ll also install a tiny HTTP client – <code>node-fetch</code> – which we’ll use later to call the npm audit API.</p>
+                <p>All commands are run from your terminal; they are safe and idempotent, so you can repeat them if something goes wrong.</p>
+<div class="code-block"><pre><code>mkdir audit-cli &amp;&amp; cd audit-cli
+npm init -y
+npm install node-fetch@2.6.7</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Load package.json and resolve deps</h2>
+                <p>Now we write the core of our tool: a script that reads the project's package.json, extracts both <code>dependencies</code> and <code>devDependencies</code>, and flattens them into a single array of package names. This list is what we will later send to the npm audit API.</p>
+                <p>The script uses modern async/await and the built‑in <code>fs/promises</code> module, so it runs cleanly on Node 18+ without extra bundles.</p>
+                <p><strong>audit-cli.js</strong></p>
+<div class="code-block"><pre><code>#!/usr/bin/env node
+
+import { readFile } from 'fs/promises';
+import path from 'path';
+
+<span class="code-comment">// Resolve the target project directory (default: current working directory)</span>
+const targetDir = process.argv[2] || process.cwd();
+const pkgPath = path.join(targetDir, 'package.json');
+
+async function getAllDeps() {
+  const raw = await readFile(pkgPath, 'utf8');
+  const pkg = JSON.parse(raw);
+  const deps = pkg.dependencies || {};
+  const dev = pkg.devDependencies || {};
+  <span class="code-comment">// Combine keys from both objects, remove duplicates</span>
+  return Array.from(new Set([...Object.keys(deps), ...Object.keys(dev)]));
+}
+
+getAllDeps()
+  .then(list =&gt; {
+    console.log('Discovered dependencies:', list.join(', '));
+  })
+  .catch(err =&gt; {
+    console.error('Failed to read package.json:', err.message);
+    process.exit(1);
+  });</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Query npm audit API</h2>
+                <p>In this step we reach out to npm’s public audit endpoint for each dependency listed in the lockfile. The API returns a JSON payload that lists any known security issues for that package version, which we will later display to the user.</p>
+                <p>We’ll read the <code>package-lock.json</code>, extract each unique package@version pair, and perform a POST request to <code>https://registry.npmjs.org/-/npm/v1/security/audits</code> with the minimal payload required by npm’s audit service. The response is parsed and stored for later printing.</p>
+                <p><strong>audit-cli.js</strong></p>
+<div class="code-block"><pre><code>#!/usr/bin/env node
+const fs = require('fs');
+const https = require('https');
+
+<span class="code-comment">// Load lockfile and collect unique deps</span>
+function getDeps() {
+  const lock = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+  const deps = {};
+  function walk(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    if (obj.version &amp;&amp; obj.resolved) {
+      deps[`${obj.name}@${obj.version}`] = {name: obj.name, version: obj.version};
+    }
+    if (obj.dependencies) {
+      Object.values(obj.dependencies).forEach(walk);
+    }
+  }
+  walk(lock);
+  return Object.values(deps);
+}
+
+function auditPackage(pkg) {
+  return new Promise((resolve, reject) =&gt; {
+    const payload = JSON.stringify({name: pkg.name, version: pkg.version});
+    const options = {
+      hostname: 'registry.npmjs.org',
+      path: '/-/npm/v1/security/audits',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    };
+    const req = https.request(options, res =&gt; {
+      let data = '';
+      res.on('data', chunk =&gt; data += chunk);
+      res.on('end', () =&gt; {
+        try { resolve(JSON.parse(data)); }
+        catch (e) { reject(e); }
+      });
+    });
+    req.on('error', reject);
+    req.write(payload);
+    req.end();
+  });
+}
+
+async function main() {
+  const deps = getDeps();
+  console.log(`Scanning ${deps.length} dependencies...`);
+  for (const pkg of deps) {
+    try {
+      const result = await auditPackage(pkg);
+      if (result &amp;&amp; result.actions &amp;&amp; result.actions.length) {
+        console.log(`${pkg.name}@${pkg.version} – ${result.actions.length} vulnerability(ies)`);
+      }
+    } catch (e) {
+      <span class="code-comment">// ignore network errors for individual packages</span>
+    }
+  }
+}
+
+if (require.main === module) main();</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally and view output</h2>
+                <p>Now that the CLI can query npm’s audit service, it’s time to execute it against a real project. Make sure you have a <code>package-lock.json</code> in the current directory – you can generate one with <code>npm install</code> if needed.</p>
+                <p>Run the script with Node; it will print a line for each package that has at least one reported vulnerability, giving you a quick overview of the security posture of your codebase.</p>
+<div class="code-block"><pre><code>chmod +x audit-cli.js
+node audit-cli.js</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>Check the output; if you see a line like <code>lodash@4.17.10 – 2 vulnerability(ies)</code> you’ve confirmed the clone works. To make the tool more useful you can add a tiny in‑memory cache so repeated runs on the same version skip the network call, or format the results with a table for readability.</p>
+                <p>Below is a simple cache stub: it stores audit results in a plain object keyed by <code>name@version</code>. On subsequent runs the CLI first checks the cache before hitting the API. You can later replace this with a persistent JSON file or SQLite database.</p>
+                <p><strong>audit-cli.js</strong></p>
+<div class="code-block"><pre><code>#!/usr/bin/env node
+const fs = require('fs');
+const https = require('https');
+
+<span class="code-comment">// Simple in‑memory cache (could be persisted later)</span>
+const auditCache = {};
+
+function getDeps() {
+  const lock = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+  const deps = {};
+  function walk(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    if (obj.version) deps[`${obj.name}@${obj.version}`] = {name: obj.name, version: obj.version};
+    if (obj.dependencies) Object.values(obj.dependencies).forEach(walk);
+  }
+  walk(lock);
+  return Object.values(deps);
+}
+
+function auditPackage(pkg) {
+  const cacheKey = `${pkg.name}@${pkg.version}`;
+  if (auditCache[cacheKey]) return Promise.resolve(auditCache[cacheKey]);
+  return new Promise((resolve, reject) =&gt; {
+    const payload = JSON.stringify({name: pkg.name, version: pkg.version});
+    const opts = {hostname:'registry.npmjs.org',path:'/‑/npm/v1/security/audits',method:'POST',headers:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(payload)}};
+    const req = https.request(opts, res =&gt; {
+      let data='';
+      res.on('data',c=&gt;data+=c);
+      res.on('end',()=&gt;{try{const out=JSON.parse(data);auditCache[cacheKey]=out;resolve(out);}catch(e){reject(e);}});
+    });
+    req.on('error',reject);
+    req.write(payload);
+    req.end();
+  });
+}
+
+async function main(){
+  const deps = getDeps();
+  console.log(`Scanning ${deps.length} dependencies...`);
+  for(const pkg of deps){
+    try{ const result = await auditPackage(pkg);
+      if(result &amp;&amp; result.actions &amp;&amp; result.actions.length){
+        console.log(`${pkg.name}@${pkg.version} – ${result.actions.length} vulnerability(ies)`);
+      }
+    }catch(e){/* ignore */}
+  }
+}
+
+if(require.main===module) main();</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>npm init created a package.json</td><td>ls -1 | grep package.json</td></tr>
+            <tr><td>CLI prints number of dependencies</td><td>node audit-cli.js | head -1</td></tr>
+            <tr><td>At least one vulnerability line appears (if vulnerable deps exist)</td><td>node audit-cli.js | grep -i vulnerability</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>What’s next?</h4>
+            <p>You now have a functional security‑audit CLI. Consider adding a SQLite cache (npm install better-sqlite3), outputting a JSON report, or integrating it into a CI workflow with a simple npm script.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

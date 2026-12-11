@@ -1223,6 +1223,24 @@
       "title": "Build a Basic Hermes‑Agent Chatbot in Python",
       "source_url": "https://github.com/NousResearch/hermes-agent",
       "slug": "2026-12-10_build-a-minimal-hermes-agent-style-chatbot-in-python.html"
+    },
+    {
+      "date": "2026-12-11T12:35:57+00:00",
+      "title": "Build a Simple Security Audit CLI with JavaScript",
+      "source_url": "https://github.com/cloudflare/security-audit-skill",
+      "slug": "2026-12-11_simple-security-audit-cli-js.html"
+    },
+    {
+      "date": "2026-12-11T12:39:06+00:00",
+      "title": "Build a Private Local AI Agent with Python",
+      "source_url": "https://github.com/MervinPraison/PraisonAI",
+      "slug": "2026-12-11_private-local-ai-agent-minimal-clone.html"
+    },
+    {
+      "date": "2026-12-11T12:41:40+00:00",
+      "title": "Build a Simple SVG Generation Web App with Qwen‑SVG",
+      "source_url": "https://www.producthunt.com/r/2I7IKGBBIZTGMH?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-11_simple-svg-generator-web-app.html"
     }
   ]
 }

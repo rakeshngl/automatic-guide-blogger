@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [
+    "Build a Mini Token‑Efficient AI Chatbot with TypeScript"
+  ],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Security Audit CLI with JavaScript",
+      "source": "github_trending",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-11_simple-security-audit-cli-js.html",
+      "tagline": "A minimal clone of Cloudflare's security-audit skill for beginners",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "JavaScript",
+        "CLI",
+        "security"
+      ]
+    },
+    {
+      "title": "Build a Private Local AI Agent with Python",
+      "source": "github_trending",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-11_private-local-ai-agent-minimal-clone.html",
+      "tagline": "Build a tiny offline AI helper in 45 minutes",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 45,
+      "tags": [
+        "Python",
+        "AI",
+        "agent"
+      ]
+    },
+    {
+      "title": "Build a Simple SVG Generation Web App with Qwen‑SVG",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/2I7IKGBBIZTGMH?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-11_simple-svg-generator-web-app.html",
+      "tagline": "Create SVG images from text input with a tiny Flask + SQLite stack",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "JavaScript",
+        "Python",
+        "SVG"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1580927553642696855",
+    "1580927561934966798",
+    "1580927568100462743"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
