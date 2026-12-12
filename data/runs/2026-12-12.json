@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Expense Tracker Clone with Pocket Clear and SQLite",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/KSDKC7IBDHZR47?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-12_simple-expense-tracker-clone.html",
+      "tagline": "The 5‑second expense tracker",
+      "navbar_badge": "Beginner",
+      "est_minutes": 45,
+      "tags": [
+        "JavaScript",
+        "SQLite",
+        "Web"
+      ]
+    },
+    {
+      "title": "Build an AI‑Powered Web Scraper Builder Inspired by Tabifai",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/JZKXBLCI3YNSHS?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-12_ai-powered-web-scraper-builder-clone.html",
+      "tagline": "A minimal Flask app that extracts data from a page using simple AI prompts",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 50,
+      "tags": [
+        "Python",
+        "FastAPI",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "Build a Minimal Self‑Hosted AI Chat Bot with OpenBot",
+      "source": "github_trending",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-12_minimal-self-hosted-ai-chat-bot-openbot-clone.html",
+      "tagline": "A quick‑start guide to build a tiny AI chat service with free‑tier models",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 55,
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "AI"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1581290314147172433",
+    "1581290322443505684",
+    "1581290328915320832"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}

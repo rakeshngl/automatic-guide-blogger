@@ -1241,6 +1241,24 @@
       "title": "Build a Simple SVG Generation Web App with Qwen‑SVG",
       "source_url": "https://www.producthunt.com/r/2I7IKGBBIZTGMH?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
       "slug": "2026-12-11_simple-svg-generator-web-app.html"
+    },
+    {
+      "date": "2026-12-12T12:34:05+00:00",
+      "title": "Build a Simple Expense Tracker Clone with Pocket Clear and SQLite",
+      "source_url": "https://www.producthunt.com/r/KSDKC7IBDHZR47?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-12_simple-expense-tracker-clone.html"
+    },
+    {
+      "date": "2026-12-12T12:37:19+00:00",
+      "title": "Build an AI‑Powered Web Scraper Builder Inspired by Tabifai",
+      "source_url": "https://www.producthunt.com/r/JZKXBLCI3YNSHS?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-12_ai-powered-web-scraper-builder-clone.html"
+    },
+    {
+      "date": "2026-12-12T12:43:09+00:00",
+      "title": "Build a Minimal Self‑Hosted AI Chat Bot with OpenBot",
+      "source_url": "https://github.com/CopilotKit/OpenBot",
+      "slug": "2026-12-12_minimal-self-hosted-ai-chat-bot-openbot-clone.html"
     }
   ]
 }
