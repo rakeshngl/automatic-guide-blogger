@@ -1259,6 +1259,24 @@
       "title": "Build a Minimal Self‑Hosted AI Chat Bot with OpenBot",
       "source_url": "https://github.com/CopilotKit/OpenBot",
       "slug": "2026-12-12_minimal-self-hosted-ai-chat-bot-openbot-clone.html"
+    },
+    {
+      "date": "2026-12-13T12:34:20+00:00",
+      "title": "Build a Real‑Time Global Dashboard Clone with TypeScript and SQLite",
+      "source_url": "https://github.com/koala73/worldmonitor",
+      "slug": "2026-12-13_real-time-global-dashboard-clone-with-typescript-sqlite.html"
+    },
+    {
+      "date": "2026-12-13T12:38:47+00:00",
+      "title": "Build a Lightweight Customer Support Desk with Go",
+      "source_url": "https://github.com/abhinavxd/libredesk",
+      "slug": "2026-12-13_lightweight-customer-support-desk-in-go.html"
+    },
+    {
+      "date": "2026-12-13T12:42:37+00:00",
+      "title": "Build an OSINT Username & Email Lookup Tool in Python",
+      "source_url": "https://github.com/antoniaci/blackbird",
+      "slug": "2026-12-13_osint-username-email-lookup-mini-clone.html"
     }
   ]
 }

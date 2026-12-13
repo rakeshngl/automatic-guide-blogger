@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Real‑Time Global Dashboard Clone with TypeScript &amp; SQLite</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">🛠️</div>
+    </nav>
+
+    <header>
+        <h1>Real‑Time Global Dashboard Clone with TypeScript &amp; SQLite</h1>
+        <p>A beginner‑friendly mini version of World Monitor</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In the next 45 minutes you’ll spin up a tiny real‑time dashboard inspired by World Monitor, using only TypeScript, Express and a local SQLite database – all free and open‑source.</p>
+        <p>We’ll scaffold a Node project, define a simple news‑item model, expose a JSON API, serve a static HTML page that polls the API, and verify everything runs locally.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>Node &gt;=18 and npm must be installed – older versions lack native ES modules support.</li>
+                <li>The clone stores static sample rows; it does NOT fetch live AI‑generated news like the original product.</li>
+                <li>SQLite file is created in the project folder; ensure the folder is writable.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Clone Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL STACK</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">queries</text>
+<line x1="315" y1="194" x2="315" y2="98" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">fetch /api/news</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">Express + TS Server</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite DB</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="223" class="node-text">Static HTML UI</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>We start by creating a fresh npm workspace that understands TypeScript. Express will serve our API, and better‑sqlite3 gives us a fast, zero‑config SQLite driver. Installing the type definitions keeps the editor happy and catches mistakes early.</p>
+                <p>The commands below set up the folder, initialise TypeScript, and add the runtime dependencies you need to run and develop the clone locally.</p>
+<div class="code-block"><pre><code>mkdir worldmonitor-clone &amp;&amp; cd worldmonitor-clone
+npm init -y
+npm install express better-sqlite3
+npm install -D typescript ts-node @types/express nodemon
+npx tsc --init --rootDir src --outDir dist --esModuleInterop true --module commonjs --target es2022</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the SQLite model &amp; seed data</h2>
+                <p>Now we create a tiny SQLite database with a single <code>news</code> table. The table stores an id, a headline, a short description, and a timestamp. We also insert two example rows so the UI has something to display right away.</p>
+                <p>All of this lives in <code>src/db.ts</code> and runs when the server starts – if the DB file is missing we create it and seed it automatically.</p>
+                <p><strong>src/db.ts</strong></p>
+<div class="code-block"><pre><code>import Database from 'better-sqlite3';
+
+<span class="code-comment">// Open (or create) a local SQLite file called `news.db`</span>
+const db = new Database('news.db');
+
+<span class="code-comment">// Ensure the `news` table exists</span>
+const createTable = `
+  CREATE TABLE IF NOT EXISTS news (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    published_at TEXT NOT NULL
+  );
+`;
+db.exec(createTable);
+
+<span class="code-comment">// Seed with a couple of rows if the table is empty</span>
+const count = db.prepare('SELECT COUNT(*) as c FROM news').get().c;
+if (count === 0) {
+  const insert = db.prepare('INSERT INTO news (title, summary, published_at) VALUES (?, ?, ?)');
+  insert.run('Global Markets Rally', 'Stocks surge worldwide as central banks signal lower rates.', new Date().toISOString());
+  insert.run('Tech Conference 2024', 'Major announcements expected from leading AI firms.', new Date().toISOString());
+}
+
+export default db;</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Build the API &amp; UI server</h2>
+                <p>In this step we spin up a tiny Express server written in TypeScript. The server will open a SQLite database, expose an <code>/api/news</code> endpoint that returns the newest rows as JSON, and serve static files from a <code>public</code> folder so our UI can be reached from the same origin. Keeping everything in one file makes the clone easy to understand and modify later.</p>
+                <p>We also add a simple health‑check log that prints the URL when the server starts, so you know exactly where to point your browser. All of this runs on Node 18+, so no extra runtime tricks are needed.</p>
+                <p><strong>src/server.ts</strong></p>
+<div class="code-block"><pre><code>import express from 'express';
+import path from 'path';
+import sqlite3 from 'sqlite3';
+import { open } from 'sqlite';
+
+const app = express();
+const PORT = 3000;
+
+// Open SQLite database (creates file if missing)
+async function getDb() {
+  return open({
+    filename: path.resolve('data', 'news.db'),
+    driver: sqlite3.Database,
+  });
+}
+
+// Ensure table exists and seed sample data
+(async () =&gt; {
+  const db = await getDb();
+  await db.exec(`CREATE TABLE IF NOT EXISTS news (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );`);
+  const count = await db.get('SELECT COUNT(*) as c FROM news');
+  if (count.c === 0) {
+    await db.run(`INSERT INTO news (title) VALUES ('Sample Event A'), ('Sample Event B');`);
+  }
+})();
+
+// API endpoint returning latest 10 rows
+app.get('/api/news', async (req, res) =&gt; {
+  const db = await getDb();
+  const rows = await db.all('SELECT id, title, created_at FROM news ORDER BY created_at DESC LIMIT 10');
+  res.json(rows);
+});
+
+// Serve static UI files
+app.use(express.static(path.resolve('public')));
+
+app.listen(PORT, () =&gt; {
+  console.log(`🚀 http://localhost:${PORT}`);
+});</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Add a tiny UI page</h2>
+                <p>Now we create a minimal HTML page that lives in the <code>public</code> folder. The page uses plain JavaScript to fetch the JSON from <code>/api/news</code> every five seconds and renders each news title inside an unordered list. No frameworks are required, keeping the bundle size at zero and the learning curve low.</p>
+                <p>The script also handles errors gracefully so you can see console messages if the server is unreachable, which is helpful while you’re testing locally.</p>
+                <p><strong>public/index.html</strong></p>
+<div class="code-block"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Mini Global Dashboard&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    li { margin: 0.5rem 0; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Live News Feed&lt;/h1&gt;
+  &lt;ul id="news-list"&gt;&lt;li&gt;Loading…&lt;/li&gt;&lt;/ul&gt;
+
+  &lt;script&gt;
+    async function fetchNews() {
+      try {
+        const resp = await fetch('/api/news');
+        if (!resp.ok) throw new Error('Network response was not ok');
+        const data = await resp.json();
+        const ul = document.getElementById('news-list');
+        ul.innerHTML = '';
+        data.forEach(item =&gt; {
+          const li = document.createElement('li');
+          li.textContent = `${item.title} (${new Date(item.created_at).toLocaleTimeString()})`;
+          ul.appendChild(li);
+        });
+      } catch (e) {
+        console.error('Fetch error:', e);
+      }
+    }
+    // Initial load and poll every 5 seconds
+    fetchNews();
+    setInterval(fetchNews, 5000);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Run &amp; verify locally</h2>
+                <p>With the server and UI in place, it’s time to launch the app. We’ll use <code>ts-node</code> (installed as a dev dependency) to execute the TypeScript server without a separate compile step, which speeds up iteration for beginners.</p>
+                <p>After the server starts, open the printed URL in a browser; you should see the two sample news items and notice the list refreshing automatically every five seconds.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Install dependencies (run once)</span>
+npm install express sqlite3 sqlite ts-node @types/express @types/node
+
+<span class="code-comment"># Start the server with ts-node</span>
+npx ts-node src/server.ts</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Project builds without TypeScript errors</td><td>npx tsc returns no errors</td></tr>
+            <tr><td>Server starts and logs the URL</td><td>Run the command from Phase 5 and see <code>🚀 http://localhost:3000</code> in the console</td></tr>
+            <tr><td>Browser shows two sample news items and updates every 5 s</td><td>Open http://localhost:3000 in a browser; the list displays "Sample Event A" and "Sample Event B" and refreshes</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>You did it!</h4>
+            <p>Your minimal real‑time dashboard is up and running. Feel free to extend it by adding a POST endpoint, more tables, or pulling real news from public RSS feeds – all without leaving the free‑tier stack.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-13",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Real‑Time Global Dashboard Clone with TypeScript and SQLite",
+      "source": "github_trending",
+      "url": "https://github.com/koala73/worldmonitor",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-13_real-time-global-dashboard-clone-with-typescript-sqlite.html",
+      "tagline": "A beginner‑friendly mini version of World Monitor",
+      "navbar_badge": "🛠️",
+      "est_minutes": 45,
+      "tags": [
+        "TypeScript",
+        "SQLite",
+        "Dashboard"
+      ]
+    },
+    {
+      "title": "Build a Lightweight Customer Support Desk with Go",
+      "source": "github_trending",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-13_lightweight-customer-support-desk-in-go.html",
+      "tagline": "A minimal clone of LibreDesk using Go and SQLite",
+      "navbar_badge": "Go | SQLite",
+      "est_minutes": 50,
+      "tags": [
+        "Go",
+        "SQLite",
+        "Web"
+      ]
+    },
+    {
+      "title": "Build an OSINT Username & Email Lookup Tool in Python",
+      "source": "github_trending",
+      "url": "https://github.com/antoniaci/blackbird",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-13_osint-username-email-lookup-mini-clone.html",
+      "tagline": "A 45‑minute Python starter to search usernames/emails on a few public sites",
+      "navbar_badge": "Beginner",
+      "est_minutes": 40,
+      "tags": [
+        "Python",
+        "OSINT",
+        "API"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1581652568298364928",
+    "1581652575839846472",
+    "1581652581212749836"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
