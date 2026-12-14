@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Command‑Line LLM Model Finder (Rust Mini‑Clone)</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Command‑Line LLM Model Finder (Rust Mini‑Clone)</h1>
+        <p>A quick‑start guide to build a tiny CLI that inspects your hardware and suggests fitting open‑source LLMs</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In the next 45 minutes you’ll create a minimal command‑line tool that mimics the core of llmfit: it reads your CPU cores, RAM and (if present) GPU memory, then prints a short list of models that should run on your machine.</p>
+        <p>The clone uses only the Rust standard library plus two free crates (<code>sysinfo</code> for hardware stats and <code>serde_json</code> for a tiny static model catalog). No paid APIs, no Docker, just a single binary you can run locally.</p>
+
+        <div class="fix-box">
+            <h4>Before you start…</h4>
+            <ul>
+                <li>You need Rust 1.70+ and Cargo installed (run <code>rustc --version</code>).</li>
+                <li>The real llmfit supports many quantizations, GPU‑cluster detection, and a TUI – our version only checks CPU cores, total RAM and a single GPU’s VRAM, and prints a hard‑coded JSON catalog.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Mini‑llmfit Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">reads</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">queries</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">Rust CLI</text>
+<text x="315.0" y="87" class="node-subtext">sysinfo + serde_json</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node" />
+<text x="315.0" y="143" class="node-text">Static Model Catalog</text>
+<text x="315.0" y="159" class="node-subtext">embedded JSON</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node" />
+<text x="315.0" y="215" class="node-text">Hardware Probe</text>
+<text x="315.0" y="231" class="node-subtext">sysinfo crate</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a new Cargo binary project and pull in the two crates we need: <code>sysinfo</code> for hardware information and <code>serde_json</code> for parsing the static model catalog. This gives us a clean starting point and a <code>Cargo.toml</code> you can edit later.</p>
+                <p>We’ll also enable the <code>serde</code> derive feature so our structs can be deserialized automatically. All of this is done with a few simple Cargo commands, no manual file editing required at this stage.</p>
+<div class="code-block"><pre><code>cargo new llmfit-mini --bin
+cd llmfit-mini
+cargo add sysinfo --features="serde"
+cargo add serde_json</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define a tiny model catalog</h2>
+                <p>We embed a small JSON string that lists a handful of popular open‑source LLMs together with the minimum RAM and VRAM they need. By deserializing this JSON into Rust structs we get a type‑safe catalog we can query later.</p>
+                <p>The code below lives in <code>src/main.rs</code>. It defines the data structures, includes the JSON as a <code>&amp;'static str</code>, and parses it at startup. No external files are required, keeping the clone self‑contained.</p>
+                <p><strong>src/main.rs</strong></p>
+<div class="code-block"><pre><code>use serde::Deserialize;
+use serde_json::Result;
+
+#[derive(Debug, Deserialize)]
+struct Model {
+    name: String,
+    min_ram_gb: u32,
+    min_vram_gb: u32,
+}
+
+#[derive(Debug, Deserialize)]
+struct Catalog {
+    models: Vec&lt;Model&gt;,
+}
+
+static CATALOG_JSON: &amp;str = r#"{
+    "models": [
+        {"name": "TinyLlama-1.1B", "min_ram_gb": 4, "min_vram_gb": 0},
+        {"name": "Mistral-7B", "min_ram_gb": 12, "min_vram_gb": 8},
+        {"name": "Llama-2-13B", "min_ram_gb": 24, "min_vram_gb": 16}
+    ]
+}"#;
+
+fn load_catalog() -&gt; Result&lt;Catalog&gt; {
+    serde_json::from_str(CATALOG_JSON)
+}
+
+fn main() {
+    match load_catalog() {
+        Ok(cat) =&gt; println!("Loaded {} models", cat.models.len()),
+        Err(e) =&gt; eprintln!("Failed to parse catalog: {}", e),
+    }
+}</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Gather hardware info</h2>
+                <p>In this step we ask the operating system what resources are available. Using the <code>sysinfo</code> crate we can read the number of logical CPU cores, total RAM and, when a GPU driver is present, the VRAM of the first graphics device. The function returns a small struct so later phases can work with a clean, typed representation of the hardware.</p>
+                <p>The goal is to keep the detection logic isolated: if you later decide to swap <code>sysinfo</code> for a more precise GPU library you only need to change this function. All other code will continue to receive the same <code>HardwareInfo</code> value.</p>
+                <p><strong>src/main.rs</strong></p>
+<div class="code-block"><pre><code>use sysinfo::{System, SystemExt, ComponentExt, CpuExt, GpuExt};
+
+#[derive(Debug)]
+struct HardwareInfo {
+    cpu_cores: usize,
+    ram_gb: u64,
+    gpu_vram_gb: Option&lt;u64&gt;,
+}
+
+fn get_hardware_info() -&gt; HardwareInfo {
+    let mut sys = System::new_all();
+    sys.refresh_all();
+
+    let cpu_cores = sys.cpus().len();
+    let ram_gb = sys.total_memory() / 1_048_576; // KiB to GiB
+
+    <span class="code-comment">// Try to get the first GPU's VRAM; if none are found we keep None.</span>
+    let gpu_vram_gb = sys.gpus().first().map(|gpu| {
+        <span class="code-comment">// VRAM is reported in megabytes.</span>
+        (gpu.memory() as u64) / 1024
+    });
+
+    HardwareInfo { cpu_cores, ram_gb, gpu_vram_gb }
+}</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Filter and display suitable models</h2>
+                <p>Now we bring everything together: we load a tiny catalog of models (hard‑coded for the demo), compare each model's minimum requirements against the detected hardware, and print the ones that fit. The filtering logic respects optional GPU requirements – a model without a GPU need is considered a match regardless of the presence of a GPU.</p>
+                <p>The final <code>main</code> function prints a concise hardware summary, then either a list of compatible models or a friendly message if none match. This gives users immediate feedback about what they can run on their machine.</p>
+                <p><strong>src/main.rs</strong></p>
+<div class="code-block"><pre><code>use serde::Deserialize;
+use std::fs;
+
+<span class="code-comment">// Re‑use the structs from Phase 3.</span>
+#[derive(Debug)]
+struct HardwareInfo {
+    cpu_cores: usize,
+    ram_gb: u64,
+    gpu_vram_gb: Option&lt;u64&gt;,
+}
+
+fn get_hardware_info() -&gt; HardwareInfo { /* implementation from Phase 3 */ unimplemented!() }
+
+#[derive(Deserialize, Debug)]
+struct Model {
+    name: String,
+    min_cpu_cores: usize,
+    min_ram_gb: u64,
+    min_gpu_vram_gb: Option&lt;u64&gt;,
+}
+
+fn load_catalog() -&gt; Vec&lt;Model&gt; {
+    <span class="code-comment">// In a real clone this would read a TOML/JSON file. For the mini‑clone we embed a short JSON.</span>
+    let json = r#"[
+        {"name":"tiny-llama","min_cpu_cores":2,"min_ram_gb":4},
+        {"name":"mini-gpt","min_cpu_cores":4,"min_ram_gb":8,"min_gpu_vram_gb":2},
+        {"name":"medium-bert","min_cpu_cores":8,"min_ram_gb":16,"min_gpu_vram_gb":4}
+    ]"#;
+    serde_json::from_str(json).expect("valid catalog")
+}
+
+fn fits(hw: &amp;HardwareInfo, model: &amp;Model) -&gt; bool {
+    if hw.cpu_cores &lt; model.min_cpu_cores { return false; }
+    if hw.ram_gb &lt; model.min_ram_gb { return false; }
+    match (hw.gpu_vram_gb, model.min_gpu_vram_gb) {
+        (Some(gpu), Some(req)) =&gt; gpu &gt;= req,
+        (None, Some(_)) =&gt; false, // model needs GPU but none detected
+        _ =&gt; true, // either model has no GPU req or we have no GPU info
+    }
+}
+
+fn main() {
+    let hw = get_hardware_info();
+    println!("Hardware: {} CPU cores, {} GiB RAM, GPU VRAM: {}", 
+        hw.cpu_cores, hw.ram_gb,
+        hw.gpu_vram_gb.map_or("none".to_string(), |v| format!("{} GiB", v)));
+
+    let catalog = load_catalog();
+    let suitable: Vec&lt;&amp;Model&gt; = catalog.iter().filter(|m| fits(&amp;hw, m)).collect();
+
+    if suitable.is_empty() {
+        println!("No models match your hardware. Try a smaller model or upgrade resources.");
+    } else {
+        println!("Models that should run on this machine:");
+        for m in suitable {
+            println!(" - {}", m.name);
+        }
+    }
+}</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Compile without errors</td><td>cargo build --quiet &amp;&amp; echo "✅ compiled"</td></tr>
+            <tr><td>Run the binary and see a hardware summary line</td><td>cargo run --quiet | head -n 1</td></tr>
+            <tr><td>Observe at least one model listed (or a friendly ‘No models’ message)</td><td>cargo run --quiet | grep -E "Models that should run|No models"</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>You did it!</h4>
+            <p>Your mini‑llmfit CLI is now runnable on any machine with Rust installed. Extend it by adding more models, reading a real TOML catalog, or using a GPU‑specific crate for accurate VRAM detection.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

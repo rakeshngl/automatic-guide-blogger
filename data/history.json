@@ -1277,6 +1277,24 @@
       "title": "Build an OSINT Username & Email Lookup Tool in Python",
       "source_url": "https://github.com/antoniaci/blackbird",
       "slug": "2026-12-13_osint-username-email-lookup-mini-clone.html"
+    },
+    {
+      "date": "2026-12-14T14:10:52+00:00",
+      "title": "Build a Simple Social Media Scraper with Monid API and Python",
+      "source_url": "https://www.producthunt.com/r/FSZICKWVRPDJJJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-14_simple-social-media-scraper-with-monid-api.html"
+    },
+    {
+      "date": "2026-12-14T14:16:09+00:00",
+      "title": "Build a Minimal AI Video Editor Clone with Hyperframes and TypeScript",
+      "source_url": "https://github.com/heygen-com/hyperframes",
+      "slug": "2026-12-14_minimal-ai-video-editor-clone-with-hyperframes-typescript.html"
+    },
+    {
+      "date": "2026-12-14T14:20:23+00:00",
+      "title": "Build a Command‑Line LLM Model Finder with llmfit (Rust)",
+      "source_url": "https://github.com/AlexsJones/llmfit",
+      "slug": "2026-12-14_command-line-llm-model-finder-rust-mini-clone.html"
     }
   ]
 }

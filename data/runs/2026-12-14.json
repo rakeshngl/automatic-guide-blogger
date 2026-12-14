@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-14",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Social Media Scraper with Monid API and Python",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/FSZICKWVRPDJJJ?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-14_simple-social-media-scraper-with-monid-api.html",
+      "tagline": "Free TikTok, YouTube & Reddit data in 45 minutes",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 45,
+      "tags": [
+        "Python",
+        "Flask",
+        "API"
+      ]
+    },
+    {
+      "title": "Build a Minimal AI Video Editor Clone with Hyperframes and TypeScript",
+      "source": "github_trending",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-14_minimal-ai-video-editor-clone-with-hyperframes-typescript.html",
+      "tagline": "A 45‑minute beginner’s guide to a tiny Hyperframes‑style app",
+      "navbar_badge": "🚀",
+      "est_minutes": 55,
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "Video"
+      ]
+    },
+    {
+      "title": "Build a Command‑Line LLM Model Finder with llmfit (Rust)",
+      "source": "github_trending",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-14_command-line-llm-model-finder-rust-mini-clone.html",
+      "tagline": "A quick‑start guide to build a tiny CLI that inspects your hardware and suggests fitting open‑source LLMs",
+      "navbar_badge": "UVF IT",
+      "est_minutes": 50,
+      "tags": [
+        "Rust",
+        "CLI",
+        "AI"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1582039553009656004",
+    "1582039558659375135",
+    "1582039562916593876"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}
