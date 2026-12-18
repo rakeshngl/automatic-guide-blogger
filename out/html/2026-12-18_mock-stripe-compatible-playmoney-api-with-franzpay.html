@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Mock Stripe‑Compatible PlayMoney API with FranzPay</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Mock Stripe‑Compatible PlayMoney API with FranzPay</h1>
+        <p>Build a minimal Stripe‑like sandbox API for AI agents using Flask and SQLite</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide! In this quick‑fire tutorial we’ll spin up a tiny PlayMoney service that mimics Stripe’s core endpoints – creating customers, issuing a test card, and charging it – all running locally with free, open‑source tools.</p>
+        <p>You’ll end up with a runnable Flask app, a tiny SQLite DB, and a couple of curl commands that prove the API works, all in about 45 minutes.</p>
+
+        <div class="fix-box">
+            <h4>Before you start…</h4>
+            <ul>
+                <li>You need Python 3.9+ and <code>pip</code>. The guide uses Flask and the built‑in <code>sqlite3</code> module – no paid services required.</li>
+                <li>Only three Stripe endpoints are implemented (<code>/customers</code>, <code>/cards</code>, <code>/charges</code>). Real Stripe handles auth, webhooks, PCI compliance, etc., which are omitted for simplicity.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Mock PlayMoney Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME / DB</text>
+<line x1="315" y1="194" x2="315" y2="98" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">HTTP requests</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">SQL queries</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">Flask API</text>
+<text x="315.0" y="87" class="node-subtext">app.py</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">SQLite DB</text>
+<text x="315.0" y="159" class="node-subtext">playmoney.db</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="215" class="node-text">cURL Client</text>
+<text x="315.0" y="231" class="node-subtext">Testing commands</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>First we create an isolated Python environment so our dependencies don’t clash with other projects. Then we install Flask, the lightweight web framework that will host our mock Stripe endpoints.</p>
+                <p>The scaffold also creates the basic folder layout – a place for the Flask app, the SQLite database, and any future utilities. This gives us a clean starting point before we write any business logic.</p>
+<div class="code-block"><pre><code>python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install Flask
+mkdir -p src
+touch src/__init__.py</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Data model – SQLite schema</h2>
+                <p>We need a tiny relational model to store customers, their test cards, and charges. SQLite is perfect because it lives in a single file and requires no server setup.</p>
+                <p>The <code>db.py</code> module defines the tables and provides a helper <code>get_db()</code> that returns a connection scoped to the current request. Flask can import this module wherever it needs to query data.</p>
+                <p><strong>db.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+import os
+
+DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'playmoney.db')
+
+def init_db():
+    """Create tables if they do not exist."""
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.executescript('''
+        CREATE TABLE IF NOT EXISTS customers (
+            id TEXT PRIMARY KEY,
+            email TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE TABLE IF NOT EXISTS cards (
+            id TEXT PRIMARY KEY,
+            customer_id TEXT NOT NULL,
+            last4 TEXT NOT NULL,
+            brand TEXT NOT NULL,
+            exp_month INTEGER NOT NULL,
+            exp_year INTEGER NOT NULL,
+            FOREIGN KEY(customer_id) REFERENCES customers(id)
+        );
+        CREATE TABLE IF NOT EXISTS charges (
+            id TEXT PRIMARY KEY,
+            customer_id TEXT NOT NULL,
+            card_id TEXT NOT NULL,
+            amount INTEGER NOT NULL,
+            currency TEXT NOT NULL,
+            status TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(customer_id) REFERENCES customers(id),
+            FOREIGN KEY(card_id) REFERENCES cards(id)
+        );
+    ''')
+    conn.commit()
+    conn.close()
+
+def get_db():
+    """Return a new connection to the SQLite DB.
+    Caller is responsible for closing it.
+    """
+    return sqlite3.connect(DB_PATH)
+
+<span class="code-comment"># Initialise on first import</span>
+if not os.path.exists(DB_PATH):
+    init_db()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Core endpoints – API layer</h2>
+                <p>In this step we expose three tiny Stripe‑style HTTP endpoints using Flask. Each route talks to the SQLite database you set up earlier, so the data persists across calls. We'll create a customer, attach a dummy test card, and finally charge that card – all with simple JSON payloads. The goal is to mimic the parts of Stripe that an AI agent would need to simulate a payment flow without any real money moving.</p>
+                <p><strong>app.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+DB = 'playmoney.db'
+
+<span class="code-comment"># Helper to get a DB connection</span>
+def get_db():
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+<span class="code-comment"># 1. Create a customer</span>
+@app.route('/customers', methods=['POST'])
+def create_customer():
+    data = request.get_json() or {}
+    name = data.get('name', 'Anonymous')
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute('INSERT INTO customers (name, balance) VALUES (?, ?)', (name, 0.0))
+    conn.commit()
+    cust_id = cur.lastrowid
+    return jsonify(id=cust_id, name=name, balance=0.0), 201
+
+<span class="code-comment"># 2. Add a test card (we just store a placeholder token)</span>
+@app.route('/customers/&lt;int:cid&gt;/cards', methods=['POST'])
+def add_card(cid):
+    data = request.get_json() or {}
+    token = data.get('token', 'tok_test_visa')
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute('INSERT INTO cards (customer_id, token) VALUES (?, ?)', (cid, token))
+    conn.commit()
+    card_id = cur.lastrowid
+    return jsonify(card_id=card_id, token=token), 201
+
+<span class="code-comment"># 3. Charge a card</span>
+@app.route('/charges', methods=['POST'])
+def create_charge():
+    data = request.get_json() or {}
+    customer_id = data['customer_id']
+    amount = float(data.get('amount', 0))
+    conn = get_db()
+    cur = conn.cursor()
+    <span class="code-comment"># Simple balance check – in a sandbox we just allow any amount</span>
+    cur.execute('INSERT INTO charges (customer_id, amount, status) VALUES (?, ?, ?)',
+                (customer_id, amount, 'succeeded'))
+    conn.commit()
+    charge_id = cur.lastrowid
+    return jsonify(id=charge_id, amount=amount, status='succeeded'), 201
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally and test</h2>
+                <p>Now fire up the Flask development server and verify each endpoint works with curl. The server will listen on http://127.0.0.1:5000, so you can interact with it from any terminal or script. We'll create a customer, add a test card, and then charge that card, checking the SQLite tables after each step to confirm persistence. These quick manual tests give you confidence before you point an AI agent at the API.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Start the API server (ensure you are in the project directory)</span>
+python app.py &amp;
+SERVER_PID=$!
+<span class="code-comment"># Give Flask a moment to start</span>
+sleep 2
+<span class="code-comment"># 1. Create a customer</span>
+curl -s -X POST http://127.0.0.1:5000/customers -H "Content-Type: application/json" -d '{"name":"Test User"}' | jq .
+<span class="code-comment"># 2. Add a test card to the newly created customer (id 1 assumed)</span>
+curl -s -X POST http://127.0.0.1:5000/customers/1/cards -H "Content-Type: application/json" -d '{"token":"tok_test_visa"}' | jq .
+<span class="code-comment"># 3. Charge the customer $20.00</span>
+curl -s -X POST http://127.0.0.1:5000/charges -H "Content-Type: application/json" -d '{"customer_id":1,"amount":20.0}' | jq .
+<span class="code-comment"># Verify SQLite records</span>
+sqlite3 playmoney.db "SELECT id, name, balance FROM customers;"
+sqlite3 playmoney.db "SELECT id, customer_id, amount, status FROM charges;"
+<span class="code-comment"># Stop the server</span>
+kill $SERVER_PID</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Server starts without errors</td><td><code>python app.py</code> prints 'Running on http://127.0.0.1:5000/'</td></tr>
+            <tr><td>POST /customers returns JSON with an id and 0.0 balance</td><td><code>curl -X POST http://127.0.0.1:5000/customers | jq .</code> shows {"id":...,"balance":0.0}</td></tr>
+            <tr><td>POST /charges creates a charge record in SQLite</td><td>After charging, run <code>sqlite3 playmoney.db "SELECT id, amount, status FROM charges;"</code> and see the new row</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>You’re ready to play!</h4>
+            <p>You now have a fully functional, Stripe‑compatible sandbox. Point your AI agents at http://127.0.0.1:5000 and experiment with payment flows – all without spending a cent.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

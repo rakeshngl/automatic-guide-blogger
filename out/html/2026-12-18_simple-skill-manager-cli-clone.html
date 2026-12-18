@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Simple Skill Manager CLI Clone</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">UVF IT</div>
+    </nav>
+
+    <header>
+        <h1>Simple Skill Manager CLI Clone</h1>
+        <p>A minimal command‑line tool to list, add, and run engineering “skills”</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> build guide! In this tutorial we’ll create a tiny CLI that mimics the spirit of mattpocock’s Skills repo – a local catalog of reusable scripts you can invoke from the terminal.</p>
+        <p>You’ll finish with a working <code>skill</code> command that stores skill definitions in a SQLite file, lets you add new entries, list them, and execute the associated shell snippet – all in under 45 minutes using only Python’s standard library.</p>
+
+        <div class="fix-box">
+            <h4>Prerequisites &amp; Gotchas</h4>
+            <ul>
+                <li>You need Python 3.9+ installed and <code>sqlite3</code> available (bundled with Python).</li>
+                <li>The clone stores scripts as plain text; no sandboxing – don’t add untrusted commands.</li>
+                <li>Only a single SQLite DB is used; concurrent edits are not handled.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Skill Manager Architecture</div>
+            <svg width="100%" height="262" viewBox="0 0 420 262" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="214" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">read/write</text>
+<line x1="315" y1="98" x2="315" y2="194" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="140" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">run snippet</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="71" class="node-text">skill CLI</text>
+<text x="315.0" y="87" class="node-subtext">Python entry point</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="143" class="node-text">SQLite DB</text>
+<text x="315.0" y="159" class="node-subtext">skill definitions</text>
+<rect x="230" y="194" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="215" class="node-text">System Shell</text>
+<text x="315.0" y="231" class="node-subtext">executes snippets</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>Create a fresh directory for the clone and set up an isolated Python environment. No external packages are required, so the standard library will handle everything we need.</p>
+<div class="code-block"><pre><code>mkdir skill-manager &amp;&amp; cd skill-manager
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the data model (SQLite)</h2>
+                <p>We create a SQLite file with a single table to store each skill’s name, description, and the shell command that runs it. This keeps the data lightweight and portable, and Python’s built‑in sqlite3 module makes it trivial to interact with the DB.</p>
+                <p><strong>skill.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+import os
+
+def init_db(db_path: str = "skill.db") -&gt; None:
+    """Create the SQLite database and the `skills` table if they do not exist."""
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS skills (
+            name TEXT PRIMARY KEY,
+            description TEXT NOT NULL,
+            command TEXT NOT NULL
+        )
+        """
+    )
+    conn.commit()
+    conn.close()
+
+if __name__ == "__main__":
+    <span class="code-comment"># Ensure the DB lives alongside this script</span>
+    init_db(os.path.join(os.path.dirname(__file__), "skill.db"))</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Core CLI – add, list, run</h2>
+                <p>In this phase we wire up a small command‑line interface using Python's argparse module. Each sub‑command will talk to the SQLite database we created earlier and either insert a new skill, list all stored skills, or execute a shell snippet associated with a skill. Keeping the logic in one file makes it easy to extend later, and argparse gives us helpful usage messages for beginners.</p>
+                <p><strong>skill.py</strong></p>
+<div class="code-block"><pre><code><span class="code-comment">#!/usr/bin/env python3</span>
+import argparse, sqlite3, subprocess, sys, os
+DB_PATH = os.path.join(os.path.dirname(__file__), 'skills.db')
+
+def get_conn():
+    return sqlite3.connect(DB_PATH)
+
+def init_db():
+    with get_conn() as conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS skill (name TEXT PRIMARY KEY, command TEXT)')
+
+def add_skill(name, command):
+    with get_conn() as conn:
+        try:
+            conn.execute('INSERT INTO skill (name, command) VALUES (?,?)', (name, command))
+            print(f"✅ Added skill '{name}'.")
+        except sqlite3.IntegrityError:
+            print(f"⚠️ Skill '{name}' already exists.")
+
+def list_skills():
+    with get_conn() as conn:
+        rows = conn.execute('SELECT name, command FROM skill').fetchall()
+        if not rows:
+            print('📭 No skills stored.')
+            return
+        for name, cmd in rows:
+            print(f"- {name}: {cmd}")
+
+def run_skill(name):
+    with get_conn() as conn:
+        row = conn.execute('SELECT command FROM skill WHERE name=?', (name,)).fetchone()
+        if not row:
+            print(f"❌ Skill '{name}' not found.")
+            sys.exit(1)
+        cmd = row[0]
+        try:
+            result = subprocess.run(cmd, shell=True, check=True, text=True, capture_output=True)
+            print(result.stdout.strip())
+        except subprocess.CalledProcessError as e:
+            print(f"⚡ Command failed: {e}")
+
+def main():
+    init_db()
+    parser = argparse.ArgumentParser(prog='skill.py', description='Simple Skill Manager')
+    sub = parser.add_subparsers(dest='action')
+    add = sub.add_parser('add', help='Add a new skill')
+    add.add_argument('name')
+    add.add_argument('command')
+    sub.add_parser('list', help='List all skills')
+    run = sub.add_parser('run', help='Run a skill')
+    run.add_argument('name')
+    args = parser.parse_args()
+    if args.action == 'add':
+        add_skill(args.name, args.command)
+    elif args.action == 'list':
+        list_skills()
+    elif args.action == 'run':
+        run_skill(args.name)
+    else:
+        parser.print_help()
+
+if __name__ == '__main__':
+    main()</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now that the CLI script is ready, make it executable and try the three core commands. We'll add a simple "hello" skill, list the stored entries, and finally run the skill to see the output. These steps prove the whole stack—from file system to SQLite to subprocess execution—works on your machine.</p>
+<div class="code-block"><pre><code>chmod +x skill.py
+<span class="code-comment"># Add a demo skill that just echoes a greeting</span>
+./skill.py add hello "echo Hello, UVF IT!"
+<span class="code-comment"># List all stored skills to verify the insert</span>
+./skill.py list
+<span class="code-comment"># Run the newly added skill</span>
+./skill.py run hello</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify &amp; Extend</h2>
+                <p>Check the terminal output: you should see the skill listed and the greeting printed when you run it. If everything matches, the clone is functional and ready for further tweaks. Consider adding extra sub‑commands such as <code>remove</code> to delete a skill or <code>edit</code> to modify the stored command, following the same pattern used above.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Verify that the DB contains the 'hello' entry</span>
+sqlite3 skills.db "SELECT name, command FROM skill;"
+<span class="code-comment"># Optional: try a failing command to see error handling</span>
+./skill.py add fail "false"
+./skill.py run fail
+<span class="code-comment"># Remove the demo skill (extension example – implement later)</span>
+<span class="code-comment"># ./skill.py remove hello</span></code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>SQLite DB file created with skill table</td><td>ls -l skills.db &amp;&amp; sqlite3 skills.db "SELECT name FROM sqlite_master WHERE type='table';"</td></tr>
+            <tr><td><code>skill.py list</code> shows the added skill</td><td>./skill.py list   # expect a line starting with - hello:</td></tr>
+            <tr><td><code>skill.py run hello</code> prints the message</td><td>./skill.py run hello   # should output Hello, UVF IT!</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>Next Steps</h4>
+            <p>You now have a functional Skill Manager CLI. Feel free to store real build scripts, integrate with git hooks, or publish the tool as a pip package for your team.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

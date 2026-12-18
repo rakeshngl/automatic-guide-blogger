@@ -1295,6 +1295,24 @@
       "title": "Build a Command‑Line LLM Model Finder with llmfit (Rust)",
       "source_url": "https://github.com/AlexsJones/llmfit",
       "slug": "2026-12-14_command-line-llm-model-finder-rust-mini-clone.html"
+    },
+    {
+      "date": "2026-12-18T12:35:59+00:00",
+      "title": "Build a Simple Skill Manager CLI with Shell",
+      "source_url": "https://github.com/mattpocock/skills",
+      "slug": "2026-12-18_simple-skill-manager-cli-clone.html"
+    },
+    {
+      "date": "2026-12-18T12:39:21+00:00",
+      "title": "Build a Basic OpenAI Plugin in JavaScript",
+      "source_url": "https://github.com/openai/plugins",
+      "slug": "2026-12-18_build-a-basic-openai-plugin-in-javascript.html"
+    },
+    {
+      "date": "2026-12-18T12:42:46+00:00",
+      "title": "Build a Mock Stripe‑Compatible PlayMoney API with FranzPay",
+      "source_url": "https://franzpay.franzai.com/",
+      "slug": "2026-12-18_mock-stripe-compatible-playmoney-api-with-franzpay.html"
     }
   ]
 }
