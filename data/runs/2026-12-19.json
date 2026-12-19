@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-19",
+  "status": "ok",
+  "degraded_selection": false,
+  "duplicates_dropped": [],
+  "failed_sources": [],
+  "dry_run": false,
+  "guides": [
+    {
+      "title": "Build a Simple Status Page Clone with Polystatus.dev and Node.js",
+      "source": "producthunt",
+      "url": "https://www.producthunt.com/r/VNQ5F6XRC6JZBW?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-19_simple-status-page-clone.html",
+      "tagline": "A free status page for your site in seconds",
+      "navbar_badge": "Beginner",
+      "est_minutes": 40,
+      "tags": [
+        "Node.js",
+        "HTML",
+        "API"
+      ]
+    },
+    {
+      "title": "Build a CLI to Run Reusable AI Skills with agentic-awesome-skills",
+      "source": "github_trending",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-19_cli-for-reusable-ai-skills-mini-clone.html",
+      "tagline": "A lightweight command‑line tool to run simple AI “skills” without external services",
+      "navbar_badge": "Beginner Friendly",
+      "est_minutes": 45,
+      "tags": [
+        "Python",
+        "CLI",
+        "AI"
+      ]
+    },
+    {
+      "title": "Build a Local‑First AI Notepad with Anarlog (Rust)",
+      "source": "github_trending",
+      "url": "https://github.com/fastrepl/anarlog",
+      "status": "ok",
+      "file": "C:\\Users\\TKumar\\Downloads\\Automatic Guides Writer\\out\\html\\2026-12-19_local-first-ai-notepad-clone.html",
+      "tagline": "A minimal Python‑SQLite prototype of Anarlog",
+      "navbar_badge": "Beginner",
+      "est_minutes": 50,
+      "tags": [
+        "Rust",
+        "SQLite",
+        "AI"
+      ]
+    }
+  ],
+  "delivery_ids": [
+    "1583826739480629411",
+    "1583826753086955731",
+    "1583826759151779891"
+  ],
+  "delivery_errors": [],
+  "catalog_patched": 3
+}

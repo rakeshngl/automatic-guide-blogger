@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVF IT: Local‑First AI Notepad Clone</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7707820592878194" crossorigin="anonymous"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --primary: #1e3a1e;
+    --accent: #2e7d32;
+    --tech-green: #4caf50;
+    --dark-earth: #111827;
+    --bg-light: #f4f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --fix-bg: #fff8e6;
+    --fix-border: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand span { color: var(--tech-green); }
+
+.navbar-badge {
+    color: #d1d5db;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0c1a0c 100%);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.2; }
+header p { font-size: 1.25rem; font-weight: 400; max-width: 700px; margin: 0 auto; color: #d1d5db; }
+
+.container {
+    max-width: 960px;
+    margin: -50px auto 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    padding: 60px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 2.1rem;
+    font-weight: 700;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h3 { color: var(--dark-earth); font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; }
+p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+ul, ol { margin-bottom: 20px; padding-left: 20px; color: var(--text-muted); font-size: 1.1rem; }
+li { margin-bottom: 10px; }
+
+.diagram-container {
+    background: #f7f9f7;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+    border: 1px solid #e1e8e1;
+    overflow-x: auto;
+}
+
+.diagram-title {
+    font-size: 0.85rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.node { fill: #ffffff; stroke: var(--primary); stroke-width: 2.5px; rx: 10px; }
+.node-tech { fill: #f0fdf4; stroke: var(--accent); stroke-width: 2.5px; rx: 10px; }
+.node-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: var(--dark-earth); text-anchor: middle; }
+.node-subtext { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; }
+.link { fill: none; stroke: #a3b8a3; stroke-width: 2px; }
+.link-arrow { fill: #a3b8a3; }
+
+.code-block {
+    background: #111c11;
+    color: #e8f5e9;
+    padding: 24px;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    margin: 25px 0;
+    border-left: 4px solid var(--tech-green);
+}
+
+.code-block pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.code-comment { color: #6a9955; font-style: italic; }
+
+.step-box { display: flex; align-items: flex-start; margin-top: 35px; margin-bottom: 20px; }
+
+.step-box > div { min-width: 0; }
+
+.step-number {
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.alert-box {
+    background: #e8f5e9;
+    border-left: 5px solid var(--accent);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 40px 0;
+}
+
+.alert-box h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 1.2rem; font-weight: 700; }
+
+.fix-box {
+    background: var(--fix-bg);
+    border-left: 5px solid var(--fix-border);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+}
+
+.fix-box h4 { margin: 0 0 10px 0; color: #92400e; font-size: 1.1rem; font-weight: 700; }
+.fix-box ul { margin: 10px 0 0 0; }
+.fix-box li { font-size: 1rem; margin-bottom: 8px; }
+.fix-box li strong { color: var(--dark-earth); }
+
+table.checklist { width: 100%; border-collapse: collapse; margin: 25px 0; font-size: 0.98rem; }
+table.checklist th, table.checklist td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+table.checklist th { color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+table.checklist td { color: var(--text-muted); }
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
+
+@media (max-width: 720px) {
+    .navbar { padding: 12px 20px; }
+    header h1 { font-size: 2.2rem; }
+    .container { padding: 28px 22px; }
+    .step-box { flex-direction: column; gap: 14px; }
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">UVF <span>IT</span></div>
+        <div class="navbar-badge">Beginner</div>
+    </nav>
+
+    <header>
+        <h1>Local‑First AI Notepad Clone</h1>
+        <p>A minimal Python‑SQLite prototype of Anarlog</p>
+    </header>
+
+    <div style="max-width:960px;margin:20px auto;padding:0 20px;">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7707820592878194" data-ad-slot="5778428487" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <p>Welcome to another official <strong>UVF IT</strong> guide! In this quick‑fire tutorial we’ll build a tiny local‑first AI notepad inspired by Anarlog, using only Python, SQLite, and a free‑tier LLM endpoint.</p>
+        <p>The result is a runnable Flask app that records plain‑text notes, stores them locally, and calls a free OpenAI‑compatible API for summarisation – all in under 45 minutes.</p>
+
+        <div class="fix-box">
+            <h4>Before you start</h4>
+            <ul>
+                <li>You need Python 3.10+ and <code>git</code> installed; the guide uses the free <code>https://api.openai.com/v1/chat/completions</code> endpoint – you must supply your own API key.</li>
+                <li>The real Anarlog streams audio and runs Whisper locally; our clone only accepts typed input and uses a remote LLM, so privacy is reduced.</li>
+                <li>SQLite stores data in a file; ensure you have write permission in the project folder.</li>
+            </ul>
+        </div>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Clone Architecture</div>
+            <svg width="100%" height="190" viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><marker id="gw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="link-arrow"/></marker></defs>
+<rect x="216" y="24" width="198" height="142" fill="none" stroke="var(--accent)" stroke-width="2.5" rx="10" stroke-dasharray="6,6"/>
+<text x="315.0" y="42" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;fill:var(--accent)">LOCAL RUNTIME</text>
+<line x1="315" y1="98" x2="315" y2="122" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="315" y="104" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">CRUD</text>
+<line x1="230" y1="74" x2="190" y2="110" class="link"  marker-end="url(#gw-arrow)"/>
+<text x="210" y="86" text-anchor="middle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;fill:#6b7280">summarise</text>
+<rect x="230" y="50" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="79" class="node-text">Flask API + UI</text>
+<rect x="230" y="122" width="170" height="48" rx="10" class="node-tech" />
+<text x="315.0" y="151" class="node-text">SQLite DB</text>
+<rect x="20" y="86" width="170" height="48" rx="10" class="node-tech" />
+<text x="105.0" y="107" class="node-text">OpenAI‑compatible API</text>
+<text x="105.0" y="123" class="node-subtext">cloud</text>
+</svg>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div>
+                <h2>Phase 1: Scaffold the project</h2>
+                <p>We start by creating an isolated workspace so our dependencies don’t clash with other Python projects. A virtual environment also makes it easy to reproduce the setup on another machine.</p>
+                <p>Next we install Flask for the web UI and Requests to talk to the remote LLM endpoint. All of this can be done with a few terminal commands.</p>
+<div class="code-block"><pre><code>mkdir anarlog_clone &amp;&amp; cd anarlog_clone
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+pip install Flask requests</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div>
+                <h2>Phase 2: Define the SQLite model</h2>
+                <p>Our notes are stored in a single SQLite table called <code>notes</code>. It holds an auto‑incrementing <code>id</code>, a short <code>title</code>, the full <code>content</code>, and an optional <code>summary</code> that the LLM will generate later.</p>
+                <p>The following script creates the database file (<code>notes.db</code>) and ensures the table exists before the Flask app runs. Run it once after scaffolding.</p>
+                <p><strong>init_db.py</strong></p>
+<div class="code-block"><pre><code>import sqlite3
+
+def init_db(db_path='notes.db'):
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+    cur.execute('''
+        CREATE TABLE IF NOT EXISTS notes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            summary TEXT
+        )
+    ''')
+    conn.commit()
+    conn.close()
+
+if __name__ == '__main__':
+    init_db()
+    print('Database initialized at notes.db')</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div>
+                <h2>Phase 3: Build the Flask API &amp; UI</h2>
+                <p>We create a tiny Flask app that talks to a SQLite file called <code>notes.db</code>. It offers three routes: one to add a note, one to list all notes, and one that calls an LLM to summarise a specific note. The HTML page is rendered directly from a string so we don’t need a template folder, keeping the clone ultra‑lightweight.</p>
+                <p>The <code>/summarise/&lt;int:id&gt;</code> endpoint sends the note's content to the OpenAI API (or any compatible LLM) and stores the returned summary back in the database. After the summary is saved we redirect the user back to the home page where the new summary appears under the original note.</p>
+                <p><strong>app.py</strong></p>
+<div class="code-block"><pre><code>import os, sqlite3, json
+from flask import Flask, request, redirect, render_template_string
+import requests
+
+app = Flask(__name__)
+DB = 'notes.db'
+
+def init_db():
+    with sqlite3.connect(DB) as con:
+        con.execute('''CREATE TABLE IF NOT EXISTS notes(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            content TEXT NOT NULL,
+            summary TEXT)''')
+init_db()
+
+HTML = '''&lt;!doctype html&gt;&lt;title&gt;AI Notepad&lt;/title&gt;
+&lt;h1&gt;Add a note&lt;/h1&gt;
+&lt;form method=post action="/add"&gt;&lt;textarea name=content rows=4 cols=40&gt;&lt;/textarea&gt;&lt;br&gt;&lt;input type=submit value=Save&gt;&lt;/form&gt;
+&lt;h2&gt;Notes&lt;/h2&gt;
+{% for n in notes %}
+&lt;div&gt;&lt;strong&gt;Note {{n[0]}}:&lt;/strong&gt; {{n[1]}}&lt;/div&gt;
+{% if n[2] %}&lt;div&gt;Summary: {{n[2]}}&lt;/div&gt;{% else %}&lt;a href="/summarise/{{n[0]}}"&gt;Summarise&lt;/a&gt;{% endif %}
+&lt;hr&gt;{% endfor %}'''
+
+@app.route('/')
+def index():
+    with sqlite3.connect(DB) as con:
+        notes = con.execute('SELECT id, content, summary FROM notes').fetchall()
+    return render_template_string(HTML, notes=notes)
+
+@app.route('/add', methods=['POST'])
+def add():
+    content = request.form['content']
+    with sqlite3.connect(DB) as con:
+        con.execute('INSERT INTO notes (content) VALUES (?)', (content,))
+    return redirect('/')
+
+@app.route('/summarise/&lt;int:id&gt;')
+def summarise(id):
+    api_key = os.getenv('OPENAI_API_KEY')
+    if not api_key:
+        return 'Set OPENAI_API_KEY env var', 500
+    with sqlite3.connect(DB) as con:
+        note = con.execute('SELECT content FROM notes WHERE id=?', (id,)).fetchone()
+        if not note:
+            return 'Note not found', 404
+        resp = requests.post('https://api.openai.com/v1/chat/completions',
+            headers={'Authorization': f'Bearer {api_key}'},
+            json={'model':'gpt-3.5-turbo','messages':[{'role':'user','content':f'Summarise this: {note[0]}'}]})
+        summary = resp.json()['choices'][0]['message']['content'].strip()
+        con.execute('UPDATE notes SET summary=? WHERE id=?', (summary, id))
+    return redirect('/')
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div>
+                <h2>Phase 4: Run locally</h2>
+                <p>Now we spin up the database and launch the Flask development server. The app will listen on <code>http://127.0.0.1:5000</code> and automatically reload when you change the source, which is perfect for quick iteration.</p>
+                <p>Make sure you have the <code>OPENAI_API_KEY</code> environment variable set so the summarisation endpoint can talk to the LLM.</p>
+<div class="code-block"><pre><code>export OPENAI_API_KEY=your_key_here
+python app.py</code></pre></div>
+            </div>
+        </div>
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div>
+                <h2>Phase 5: Verify and extend</h2>
+                <p>Open your browser to <code>http://127.0.0.1:5000</code>, add a few notes and click the *Summarise* link next to any note. After a short pause the page reloads showing the AI‑generated summary beneath the original text.</p>
+                <p>From here you can experiment: add a <code>/delete/&lt;id&gt;</code> route, store timestamps, or swap the OpenAI call for a local model like Ollama. Each change is just a few lines because the scaffold is intentionally minimal.</p>
+<div class="code-block"><pre><code><span class="code-comment"># Verify the home page loads</span>
+curl -s http://127.0.0.1:5000 | grep -i 'Add a note'
+<span class="code-comment"># Add a test note via POST</span>
+curl -s -X POST -d 'content=Hello world' http://127.0.0.1:5000/add
+<span class="code-comment"># List notes to get an ID (should show 1)</span>
+curl -s http://127.0.0.1:5000 | grep -i 'Note 1'
+<span class="code-comment"># Trigger summarisation for note 1</span>
+curl -s http://127.0.0.1:5000/summarise/1 &gt; /dev/null
+<span class="code-comment"># Confirm summary appears</span>
+curl -s http://127.0.0.1:5000 | grep -i 'Summary'</code></pre></div>
+            </div>
+        </div>
+
+        <h2>Verifying the Stack</h2>
+        <table class="checklist">
+            <tr><th>Check</th><th>Command / Why it matters</th></tr>
+            <tr><td>Flask server starts without error</td><td><code>python app.py</code> shows *Running on http://127.0.0.1:5000/*</td></tr>
+            <tr><td>New note appears in list after submission</td><td>Open browser, submit form, see entry under the heading</td></tr>
+            <tr><td>Summary text shows after visiting <code>/summarise/&lt;id&gt;</code></td><td>Browser redirects back with AI‑generated summary displayed</td></tr>
+        </table>
+
+        <div class="alert-box">
+            <h4>You did it!</h4>
+            <p>Your local‑first AI notepad clone is up and running. Remember to keep your API key safe and consider swapping the remote LLM for a local model (e.g., Ollama) to regain full privacy.</p>
+        </div>
+
+    </div>
+
+    <footer>&copy; 2026 UVF IT. <a href="https://www.uvfarms.in" target="_blank" rel="noopener" style="color: inherit;">www.uvfarms.in</a>. All rights reserved.</footer>
+
+</body>
+</html>

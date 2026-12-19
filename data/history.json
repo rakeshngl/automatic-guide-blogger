@@ -1313,6 +1313,24 @@
       "title": "Build a Mock Stripe‑Compatible PlayMoney API with FranzPay",
       "source_url": "https://franzpay.franzai.com/",
       "slug": "2026-12-18_mock-stripe-compatible-playmoney-api-with-franzpay.html"
+    },
+    {
+      "date": "2026-12-19T12:34:35+00:00",
+      "title": "Build a Simple Status Page Clone with Polystatus.dev and Node.js",
+      "source_url": "https://www.producthunt.com/r/VNQ5F6XRC6JZBW?utm_campaign=producthunt-api&utm_medium=api-v2&utm_source=Application%3A+guides+%28ID%3A+296654%29",
+      "slug": "2026-12-19_simple-status-page-clone.html"
+    },
+    {
+      "date": "2026-12-19T12:38:42+00:00",
+      "title": "Build a CLI to Run Reusable AI Skills with agentic-awesome-skills",
+      "source_url": "https://github.com/sickn33/agentic-awesome-skills",
+      "slug": "2026-12-19_cli-for-reusable-ai-skills-mini-clone.html"
+    },
+    {
+      "date": "2026-12-19T12:41:59+00:00",
+      "title": "Build a Local‑First AI Notepad with Anarlog (Rust)",
+      "source_url": "https://github.com/fastrepl/anarlog",
+      "slug": "2026-12-19_local-first-ai-notepad-clone.html"
     }
   ]
 }
